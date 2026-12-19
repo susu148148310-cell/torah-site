@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>להנחיל אוהבי יש - רוח המשכן</title>
+  
+  <!-- גופנים עבריים קלאסיים וקריאים -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Frank+Ruhl+Libre:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Suez+One&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       סרגל עליון: תאריכים וסדר זמני היום
+       ========================================================================== -->
+  <header class="top-bar">
+    <div class="container top-bar-content">
+      <div class="dates-container">
+        <span class="date-badge" id="gregorian-date" onclick="openGregorianCalendar()" style="cursor: pointer;" title="לחץ לפתיחת לוח שנה לועזי">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          <span id="gregorian-date-text">טוען תאריך...</span>
+        </span>
+        <span class="date-badge" id="hebrew-date" onclick="openHebrewCalendar()" style="cursor: pointer;" title="לחץ לפתיחת לוח שנה עברי (מתחלף בשקיעה)">
+          <span>📜</span>
+          <span id="hebrew-date-text">טוען תאריך עברי...</span>
+        </span>
+      </div>
+
+      <button class="zmanim-btn" id="toggle-zmanim-btn" onclick="toggleZmanimDrawer()">
+        <span>⏱️ סדר זמני היום (ירושלים)</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- לוח זמני היום הנפתח -->
+  <div class="zmanim-drawer" id="zmanim-drawer">
+    <div class="container">
+      <div class="zmanim-grid" id="zmanim-grid">
+        <div class="zman-item"><div class="zman-label">עלות השחר</div><div class="zman-time" id="zman-alot">--:--</div></div>
+        <div class="zman-item"><div class="zman-label">הנץ החמה</div><div class="zman-time" id="zman-sunrise">--:--</div></div>
+        <div class="zman-item"><div class="zman-label">סוזק"ש (מג"א)</div><div class="zman-time" id="zman-shma-mga">--:--</div></div>
+        <div class="zman-item"><div class="zman-label">סוזק"ש (גר"א)</div><div class="zman-time" id="zman-shma-gra">--:--</div></div>
+        <div class="zman-item"><div class="zman-label">סוף זמן תפילה</div><div class="zman-time" id="zman-tefila">--:--</div></div>
+        <div class="zman-item"><div class="zman-label">חצות היום</div><div class="zman-time" id="zman-chatzot">--:--</div></div>
+        <div class="zman-item"><div class="zman-label">מנחה גדולה</div><div class="zman-time" id="zman-mincha-g">--:--</div></div>
+        <div class="zman-item"><div class="zman-label">פלג המנחה</div><div class="zman-time" id="zman-plag">--:--</div></div>
+        <div class="zman-item"><div class="zman-label">שקיעת החמה</div><div class="zman-time" id="zman-sunset">--:--</div></div>
+        <div class="zman-item"><div class="zman-label">צאת הכוכבים</div><div class="zman-time" id="zman-stars">--:--</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- שורת הקדשה מכובדת בראש האתר -->
+  <div class="dedication-banner">
+    <span>מוקדש לעילוי נשמת כל הצדיקים וכל נפטרי עמך ישראל, ובפרט לעילוי נשמת הרב איתמר שורץ בן טובה זצ"ל — תהא נשמתם צרורה בצרור החיים.</span>
+  </div>
+
+  <!-- ==========================================================================
+       כותרת ראשית מאוחדת בראש האתר
+       ========================================================================== -->
+  <header class="site-header">
+    <div class="container">
+      <div class="brand-crown">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14v2H5v-2z"></path></svg>
+      </div>
+      <h1 class="main-site-title">להנחיל אוהבי יש - רוח המשכן</h1>
+      <p class="site-subtitle">שערי אורה, דעת ותבונה בעבודת הבורא יתברך שמו</p>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       סרגל ניווט ולשוניות
+       ========================================================================== -->
+  <div class="container nav-wrapper">
+    <nav class="main-nav" role="navigation">
+      <button class="nav-btn active" onclick="switchTab('home')">
+        <span>בית</span>
+      </button>
+      <button class="nav-btn" onclick="switchTab('library')">
+        <span>ספרייה</span>
+      </button>
+      <button class="nav-btn" onclick="switchTab('shiurim')">
+        <span>שיעורים</span>
+      </button>
+      <button class="nav-btn" onclick="switchTab('articles')">
+        <span>מאמרים</span>
+      </button>
+      <button class="nav-btn" onclick="switchTab('shut')">
+        <span>שו"ת</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==========================================================================
+       תוכן ראשי - אזורי הלשוניות
+       ========================================================================== -->
+  <main class="container" style="margin-bottom: 50px;">
+
+    <!-- ================== לשונית: בית ================== -->
+    <section id="tab-home" class="tab-content">
+      <div class="hero-box">
+        <h2>"וְשָׁכַנְתִּי בְּתוֹכָם" — רוח המשכן</h2>
+        <p>
+          מדור זך וקדוש המיועד להרבצת תורה, מוסר, מחשבה וקרבת אלוקים.
+          כל הכתבים, השיעורים והתשובות מוקדשים להאיר את הנפש באור האמת והעבודה הפנימית.
+        </p>
+      </div>
+
+      <!-- פסוקי קודש / פתגמים -->
+      <h3 class="section-title">פניני קודש ומחשבה</h3>
+      <div class="quotes-grid" id="homepage-quotes-container"></div>
+
+      <!-- כרטיסי ניווט מהיר -->
+      <div class="quick-links">
+        <div class="quick-link-card" onclick="switchTab('library')">
+          <span class="quick-link-icon">📚</span>
+          <div class="quick-link-title">ספריית קודש</div>
+          <div class="quick-link-desc">ספרי מוסר, הלכה ומחשבה להורדה ועיון</div>
+        </div>
+        <div class="quick-link-card" onclick="switchTab('shiurim')">
+          <span class="quick-link-icon">🎙️</span>
+          <div class="quick-link-title">שיעורים מוקלטים</div>
+          <div class="quick-link-desc">שיעורי שמע ווידאו לבניית קומה רוחנית</div>
+        </div>
+        <div class="quick-link-card" onclick="switchTab('articles')">
+          <span class="quick-link-icon">📜</span>
+          <div class="quick-link-title">מאמרי עיון</div>
+          <div class="quick-link-desc">ביאורים וחיבורים עמוקים בפרשיות ומועדים</div>
+        </div>
+        <div class="quick-link-card" onclick="switchTab('shut')">
+          <span class="quick-link-icon">✉️</span>
+          <div class="quick-link-title">שאל את הרב</div>
+          <div class="quick-link-desc">מענה בהלכה ובהשקפה לכל שואל ומבקש</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================== לשונית: ספרייה ================== -->
+    <section id="tab-library" class="tab-content" style="display: none;">
+      <h2 class="section-title">ספריית קודש</h2>
+      <div id="library-container"></div>
+    </section>
+
+    <!-- ================== לשונית: שיעורים ================== -->
+    <section id="tab-shiurim" class="tab-content" style="display: none;">
+      <h2 class="section-title">שיעורים והרצאות</h2>
+      <div id="shiurim-container"></div>
+    </section>
+
+    <!-- ================== לשונית: מאמרים ================== -->
+    <section id="tab-articles" class="tab-content" style="display: none;">
+      <h2 class="section-title">מאמרים וכתבי עיון</h2>
+      <div id="articles-container"></div>
+    </section>
+
+    <!-- ================== לשונית: שו"ת ושאל את הרב ================== -->
+    <section id="tab-shut" class="tab-content" style="display: none;">
+      <div class="ask-rabbi-box">
+        <div class="ask-rabbi-header">
+          <h3>שאל את הרב</h3>
+          <p>ניתן לשלוח שאלה בהלכה, מוסר, השקפה ועבודת ה'. השאלה תישלח ישירות לרב במייל ruach.hamishkan310@gmail.com</p>
+        </div>
+
+        <form id="ask-rabbi-form" onsubmit="handleAskRabbiSubmit(event)">
+          <input type="hidden" name="_subject" id="form-subject-hidden" value="שאלה חדשה מאתר רוח המשכן">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="sender-name">שם השואל / הפונה:</label>
+              <input type="text" id="sender-name" name="name" class="form-input" placeholder="למשל: פלוני בן פלוני (או אנונימי)" required>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="sender-email">כתובת אימייל למענה:</label>
+              <input type="email" id="sender-email" name="email" class="form-input" placeholder="your-email@example.com" required>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label" for="question-subject">נושא הפנייה:</label>
+              <select id="question-subject" name="subject_category" class="form-select">
+                <option value="הלכה">שאלה בהלכה</option>
+                <option value="מוסר והשקפה">בירור בענייני מוסר והשקפה</option>
+                <option value="עבודת ה' ותפילה">הדרכה בעבודת ה' ותפילה</option>
+                <option value="שלום בית וחינוך">שלום בית וחינוך הילדים</option>
+                <option value="כללי">נושא כללי אחר</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label" for="question-message">תוכן השאלה בפירוט:</label>
+              <textarea id="question-message" name="message" class="form-textarea" placeholder="פרטו כאן את שאלתכם בבהירות..." required></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-submit" id="btn-submit-form">
+              <span>שליחת השאלה לרב</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+            <a href="javascript:void(0)" onclick="sendViaMailto()" class="btn-mailto" title="פתיחה ישירה בתוכנת המייל במחשב או בטלפון">
+              <span>שליחה ישירה במייל (mailto)</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            </a>
+          </div>
+
+          <div id="form-feedback" class="form-status-msg"></div>
+        </form>
+      </div>
+
+      <h3 class="section-title">שאלות ותשובות נבחרות</h3>
+      <div id="shut-container"></div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       תחתית האתר (Footer)
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-dedication">
+        מוקדש לעילוי נשמת כל הצדיקים וכל נפטרי עמך ישראל, ובפרט לעילוי נשמת הרב איתמר שורץ בן טובה זצ"ל — תהא נשמתם צרורה בצרור החיים.
+      </div>
+      <div class="footer-bottom">
+        <div>
+          <span>© כל הזכויות שמורות — להנחיל אוהבי יש - רוח המשכן</span>
+        </div>
+        <div>
+          <button class="admin-trigger-btn" onclick="openAdminModal()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <span>ניהול האתר</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       מודאל 1: אימות סיסמה לניהול
+       ========================================================================== -->
+  <div class="modal-overlay" id="password-modal">
+    <div class="modal-card">
+      <button class="modal-close-btn" onclick="closePasswordModal()">&times;</button>
+      <div class="modal-header">
+        <h3>כניסה לניהול האתר</h3>
+        <p>נא להזין את קוד הגישה המורשה</p>
+      </div>
+      <form onsubmit="handlePasswordSubmit(event)">
+        <div class="form-group" style="margin-bottom: 18px;">
+          <input type="password" id="admin-pass-input" class="form-input" style="text-align: center; font-size: 1.3rem; letter-spacing: 4px;" placeholder="••••" required autofocus>
+        </div>
+        <div id="password-error-msg" style="color: #DC2626; text-align: center; font-size: 0.9rem; margin-bottom: 14px; display: none;">
+          סיסמה שגויה. נסו שוב.
+        </div>
+        <button type="submit" class="btn-submit" style="width: 100%; justify-content: center;">
+          כניסה למערכת
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       מודאל 2: פאנל ניהול האתר
+       ========================================================================== -->
+  <div class="modal-overlay" id="admin-panel-modal">
+    <div class="modal-card admin-modal-card">
+      <button class="modal-close-btn" onclick="closeAdminPanelModal()">&times;</button>
+      
+      <div class="modal-header">
+        <h3>מערכת ניהול תוכן — רוח המשכן</h3>
+        <p>הוספת תכנים חדשים והורדת קובץ content.js מעודכן לאתר</p>
+      </div>
+
+      <div class="admin-download-banner">
+        <div class="admin-download-info">
+          <h4>שמירת השינויים בקובץ האתר</h4>
+          <p>
+            לאחר הוספה או מחיקה של פריטים, לחצו להורדת קובץ <strong>content.js</strong> המעודכן, והחליפו את הקובץ הקיים בתיקיית האתר שלכם.
+          </p>
+        </div>
+        <button class="btn-download-content" onclick="downloadUpdatedContentJs()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>הורד קובץ content.js מעודכן</span>
+        </button>
+      </div>
+
+      <div class="admin-nav">
+        <button class="admin-nav-btn active" onclick="switchAdminTab('articles')">מאמרים</button>
+        <button class="admin-nav-btn" onclick="switchAdminTab('books')">ספרים</button>
+        <button class="admin-nav-btn" onclick="switchAdminTab('shiurim')">שיעורים</button>
+        <button class="admin-nav-btn" onclick="switchAdminTab('shut')">שו"ת</button>
+        <button class="admin-nav-btn" onclick="switchAdminTab('quotes')">פתגמים לדף הבית</button>
+      </div>
+
+      <!-- ניהול מאמרים -->
+      <div id="admin-sec-articles" class="admin-section active">
+        <h4 style="color: var(--sapphire-deep); margin-bottom: 12px;">הוספת מאמר חדש</h4>
+        <form onsubmit="handleAdminAddArticle(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">כותרת המאמר:</label>
+              <input type="text" id="adm-art-title" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">מחבר / מקור:</label>
+              <input type="text" id="adm-art-author" class="form-input" placeholder="למשל: הרב איתמר שורץ זצ&quot;ל">
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">תקציר / נושא:</label>
+              <input type="text" id="adm-art-summary" class="form-input" placeholder="תקציר קצר שיוצג בכרטיסייה">
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">תוכן המאמר:</label>
+              <textarea id="adm-art-content" class="form-textarea" placeholder="גוף המאמר המלא..." required></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn-submit" style="font-size: 0.95rem; padding: 9px 20px;">הוסף מאמר</button>
+        </form>
+        <div class="admin-items-list" id="admin-articles-list"></div>
+      </div>
+
+      <!-- ניהול ספרים -->
+      <div id="admin-sec-books" class="admin-section">
+        <h4 style="color: var(--sapphire-deep); margin-bottom: 12px;">הוספת ספר חדש לספרייה</h4>
+        <form onsubmit="handleAdminAddBook(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">שם הספר:</label>
+              <input type="text" id="adm-book-title" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">מחבר הספר:</label>
+              <input type="text" id="adm-book-author" class="form-input">
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">תיאור קצר על הספר:</label>
+              <input type="text" id="adm-book-desc" class="form-input" placeholder="נושא הספר, חלקים, וכו'">
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">קישור להורדה / קריאה (PDF או קישור לאינטרנט):</label>
+              <input type="url" id="adm-book-link" class="form-input" placeholder="https://example.com/book.pdf">
+            </div>
+          </div>
+          <button type="submit" class="btn-submit" style="font-size: 0.95rem; padding: 9px 20px;">הוסף ספר</button>
+        </form>
+        <div class="admin-items-list" id="admin-books-list"></div>
+      </div>
+
+      <!-- ניהול שיעורים -->
+      <div id="admin-sec-shiurim" class="admin-section">
+        <h4 style="color: var(--sapphire-deep); margin-bottom: 12px;">הוספת שיעור חדש</h4>
+        <form onsubmit="handleAdminAddShiur(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">כותרת השיעור:</label>
+              <input type="text" id="adm-shiur-title" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">מוסר השיעור:</label>
+              <input type="text" id="adm-shiur-speaker" class="form-input">
+            </div>
+            <div class="form-group">
+              <label class="form-label">סוג השיעור:</label>
+              <select id="adm-shiur-type" class="form-select">
+                <option value="שמע">שמע (Audio / MP3)</option>
+                <option value="וידאו">וידאו (Video)</option>
+                <option value="כתוב">טקסט / סיכום</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">קישור לקובץ השמע / וידאו:</label>
+              <input type="url" id="adm-shiur-url" class="form-input" placeholder="https://example.com/shiur.mp3">
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">תיאור קצר:</label>
+              <input type="text" id="adm-shiur-desc" class="form-input" placeholder="נקודות מרכזיות בשיעור">
+            </div>
+          </div>
+          <button type="submit" class="btn-submit" style="font-size: 0.95rem; padding: 9px 20px;">הוסף שיעור</button>
+        </form>
+        <div class="admin-items-list" id="admin-shiurim-list"></div>
+      </div>
+
+      <!-- ניהול שו"ת -->
+      <div id="admin-sec-shut" class="admin-section">
+        <h4 style="color: var(--sapphire-deep); margin-bottom: 12px;">הוספת תשובת שו"ת למאגר</h4>
+        <form onsubmit="handleAdminAddShut(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">נושא השאלה:</label>
+              <input type="text" id="adm-shut-topic" class="form-input" placeholder="למשל: כוונה בתפילה, הלכות שבת" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">שם השואל (אופציונלי):</label>
+              <input type="text" id="adm-shut-asker" class="form-input" placeholder="אנונימי / פלוני">
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">נוסח השאלה:</label>
+              <textarea id="adm-shut-question" class="form-textarea" placeholder="מה שנשאל..." required></textarea>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">תשובת הרב:</label>
+              <textarea id="adm-shut-answer" class="form-textarea" placeholder="נוסח התשובה המלאה..." required></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn-submit" style="font-size: 0.95rem; padding: 9px 20px;">הוסף תשובה למאגר</button>
+        </form>
+        <div class="admin-items-list" id="admin-shut-list"></div>
+      </div>
+
+      <!-- ניהול פתגמים -->
+      <div id="admin-sec-quotes" class="admin-section">
+        <h4 style="color: var(--sapphire-deep); margin-bottom: 12px;">ניהול פתגמי קודש לדף הבית</h4>
+        <form onsubmit="handleAdminAddQuote(event)">
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label class="form-label">נוסח הפסוק או הפתגם:</label>
+              <input type="text" id="adm-quote-text" class="form-input" required>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">מקור (ספר, פרק, מסכת):</label>
+              <input type="text" id="adm-quote-source" class="form-input" placeholder="למשל: תהילים קי&quot;ט, צ&quot;ז" required>
+            </div>
+          </div>
+          <button type="submit" class="btn-submit" style="font-size: 0.95rem; padding: 9px 20px;">הוסף פתגם</button>
+        </form>
+        <div class="admin-items-list" id="admin-quotes-list"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       שעון קוקייה מסורתי צף עם לוגו images.jpeg וכיתובי קודש
+       ========================================================================== -->
+  <div class="cuckoo-tower" id="cuckooTower" title="שעון קוקייה - לחץ על האשנב לקוקייה, על המחוגים לכיוון, או על הפעמון לתזכורות">
+    <div class="cuckoo-roof">
+      <div class="cuckoo-finial"></div>
+    </div>
+    <div class="cuckoo-doors-container" id="cuckooDoors" onclick="triggerCuckoo()" title="לחץ להופעת ציפור הקוקייה">
+      <div class="cuckoo-shutter left"></div>
+      <div class="cuckoo-shutter right"></div>
+      <div class="cuckoo-bird-img" aria-label="ציפור קוקייה צהובה">
+        <svg viewBox="0 0 64 56" width="38" height="34" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="birdBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FEF08A"/>
+              <stop offset="50%" stop-color="#FACC15"/>
+              <stop offset="100%" stop-color="#CA8A04"/>
+            </linearGradient>
+            <linearGradient id="birdWingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FDE047"/>
+              <stop offset="100%" stop-color="#A16207"/>
+            </linearGradient>
+          </defs>
+          <!-- זנב מפורט -->
+          <path d="M16 32 L3 23 L7 31 L2 35 L15 37 Z" fill="#CA8A04" stroke="#854D0E" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M15 34 L5 29" stroke="#FEF08A" stroke-width="1" stroke-linecap="round"/>
+          <!-- רגליים קטנות -->
+          <path d="M30 45 L28 51 M26 51 L31 51 M36 45 L37 51 M34 51 L40 51" stroke="#EA580C" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- גוף עגול של הציפור -->
+          <ellipse cx="30" cy="34" rx="16" ry="12" fill="url(#birdBodyGrad)" stroke="#A16207" stroke-width="1.3"/>
+          <!-- חזה בהיר -->
+          <path d="M33 25 C42 26, 46 34, 41 42 C36 45, 31 43, 30 37 Z" fill="#FEF9C3" opacity="0.65"/>
+          <!-- כנף עם קווי נוצות -->
+          <path d="M18 30 C23 23, 35 25, 34 34 C32 40, 21 41, 16 35 Z" fill="url(#birdWingGrad)" stroke="#854D0E" stroke-width="1.2"/>
+          <path d="M21 31 C25 29, 29 30, 31 32 M19 34 C24 33, 28 34, 30 35" stroke="#FEF08A" stroke-width="1" stroke-linecap="round" fill="none"/>
+          <!-- ראש + ציצית קטנה -->
+          <circle cx="43" cy="21" r="10.5" fill="url(#birdBodyGrad)" stroke="#A16207" stroke-width="1.3"/>
+          <path d="M40 11 C38 7, 42 7, 43 11 C45 8, 47 9, 45 12" fill="#FACC15" stroke="#A16207" stroke-width="1" stroke-linejoin="round"/>
+          <!-- עין מבריקה -->
+          <circle cx="46.5" cy="19" r="2.6" fill="#1E1B18"/>
+          <circle cx="47.3" cy="18.1" r="0.9" fill="#FFFFFF"/>
+          <!-- לחי חמימה -->
+          <ellipse cx="44" cy="23.5" rx="2.2" ry="1.3" fill="#FB923C" opacity="0.5"/>
+          <!-- מקור פתוח לשירה -->
+          <path d="M52.5 18.5 L62 20.5 L52.5 22.5 Z" fill="#F97316" stroke="#9A3412" stroke-width="1" stroke-linejoin="round"/>
+          <path d="M52.5 22.2 L59.5 24.5 L52 24.2 Z" fill="#EA580C" stroke="#9A3412" stroke-width="1" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="cuckoo-inscription top-inscription">צדיק באמונתו יחיה</div>
+    <img src="images.jpeg" alt="לוגו רוח המשכן" class="cuckoo-body-img">
+
+    <div class="clock-dial" onclick="openClockSettings(event, 'settings')" title="לחץ לכיוון השעון">
+      <div class="dial-ticks">
+        <span class="tick t12"></span>
+        <span class="tick t3"></span>
+        <span class="tick t6"></span>
+        <span class="tick t9"></span>
+      </div>
+      <div class="clock-hand hour-hand" id="hourHand"></div>
+      <div class="clock-hand minute-hand" id="minuteHand"></div>
+      <div class="clock-hand second-hand" id="secondHand"></div>
+      <div class="clock-center"></div>
+    </div>
+
+    <div class="cuckoo-controls-row">
+      <div class="digital-time" id="digitalTime" onclick="openGalacticCalendar()" title="לחץ לפתיחת לוח שנה">00:00:00</div>
+      <button type="button" class="cuckoo-alarm-btn" id="cuckooAlarmBtn" onclick="openClockSettings(event, 'reminders')" title="תזכורות שעון">🔔</button>
+    </div>
+
+    <div class="cuckoo-inscription bottom-inscription">עד ביאת גואל צדק</div>
+
+    <div class="pendulum-wrap">
+      <div class="pendulum-rod">
+        <div class="pendulum-bob"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- מודאל לוח שנה עברי ולועזי -->
+  <div class="custom-popup-overlay" id="galacticCalendarModal" onclick="if(event.target === this) closeGalacticCalendar();">
+    <div class="galactic-calendar-box">
+      <div class="cal-tabs">
+        <button class="cal-tab active" id="galTabHebrew" onclick="switchGalCalendarMode('hebrew')">לוח עברי</button>
+        <button class="cal-tab" id="galTabGregorian" onclick="switchGalCalendarMode('gregorian')">לוח לועזי</button>
+      </div>
+      <div class="cal-nav">
+        <button onclick="changeGalMonth(1)">&gt;</button>
+        <span id="galCalTitle" style="font-weight:bold; font-size:1rem; color:#e0f2fe;"></span>
+        <button onclick="changeGalMonth(-1)">&lt;</button>
+      </div>
+      <div class="cal-day-rule-note" id="calDayRuleNote"></div>
+      <div class="calendar-grid" id="galCalendarGrid"></div>
+      <div class="reminder-panel">
+        <div style="font-size:0.85rem; font-weight:bold; color:#7dd3fc;" id="selectedDateReminderTitle">תזכורות ליום זה:</div>
+        <div class="reminder-input-row">
+          <input type="text" id="reminderTextInput" placeholder="הוסף תזכורת קדושה...">
+          <button onclick="addReminder()">הוסף</button>
+        </div>
+        <div id="remindersListContainer" style="max-height:80px; overflow-y:auto; margin-top:6px;"></div>
+      </div>
+      <button onclick="closeGalacticCalendar()" style="margin-top:12px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.3); color:#fff; padding:4px 14px; border-radius:8px; cursor:pointer;">סגור</button>
+    </div>
+  </div>
+
+  <!-- מודאל הגדרות שעון קוקייה ותזכורות שעה -->
+  <div class="custom-popup-overlay" id="galacticSettingsModal" onclick="if(event.target === this) closeGalClockSettings();">
+    <div class="galactic-calendar-box" style="max-width:360px; text-align:right;" onclick="event.stopPropagation()">
+      <div class="cal-tabs" style="margin-bottom:14px;">
+        <button class="cal-tab active" id="clockTabSettings" onclick="switchClockModalTab('settings')">כיוון השעון</button>
+        <button class="cal-tab" id="clockTabReminders" onclick="switchClockModalTab('reminders')">תזכורות שעון 🔔</button>
+      </div>
+
+      <!-- לשונית כיוון השעון -->
+      <div id="clockModalSecSettings">
+        <h4 style="color:#7dd3fc; margin-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.2); padding-bottom:6px;">הגדרות שעון קוקייה</h4>
+        <div style="margin-bottom:10px;">
+          <button onclick="syncAtomicClock()" style="width:100%; padding:7px; background:rgba(56,189,248,0.3); border:1px solid #38bdf8; color:#fff; border-radius:6px; cursor:pointer; font-weight:bold;">סנכרן לשעון המדויק</button>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label style="font-size:0.85rem; display:block; margin-bottom:4px;">קבע שעה ידנית (0-23):</label>
+          <div style="display:flex; gap:6px;">
+            <input type="number" id="galSetHour" min="0" max="23" placeholder="שעה" style="flex:1; padding:5px; border-radius:6px; background:rgba(255,255,255,0.1); border:1px solid #7dd3fc; color:#fff;">
+            <input type="number" id="galSetMin" min="0" max="59" placeholder="דקה" style="flex:1; padding:5px; border-radius:6px; background:rgba(255,255,255,0.1); border:1px solid #7dd3fc; color:#fff;">
+          </div>
+          <button onclick="applyGalManualTime()" style="width:100%; margin-top:6px; padding:7px; background:linear-gradient(135deg,#38bdf8,#6366f1); border:none; color:#fff; border-radius:6px; cursor:pointer; font-weight:bold;">שמור שעה</button>
+        </div>
+        <div style="margin-bottom:10px; display:flex; gap:6px;">
+          <button id="galMuteBtn" onclick="toggleGalMute()" style="flex:1; padding:7px; background:rgba(220,38,38,0.6); border:1px solid #ef4444; color:#fff; border-radius:6px; cursor:pointer; font-weight:bold;">השתק צלצול: פעיל</button>
+          <button onclick="triggerCuckoo()" style="padding:7px 12px; background:rgba(250,204,21,0.25); border:1px solid #facc15; color:#fef08a; border-radius:6px; cursor:pointer; font-weight:bold;">בדוק צלצול</button>
+        </div>
+      </div>
+
+      <!-- לשונית תזכורות שעון -->
+      <div id="clockModalSecReminders" style="display:none;">
+        <h4 style="color:#fde047; margin-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.2); padding-bottom:6px;">תזכורות שעון (עם צלצול קוקייה)</h4>
+        <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;">
+          <div>
+            <label style="font-size:0.82rem; color:#bae6fd; display:block; margin-bottom:3px;">שעת התזכורת:</label>
+            <input type="time" id="clockReminderTime" dir="ltr" style="width:100%; padding:6px 10px; border-radius:8px; background:rgba(255,255,255,0.14); border:1px solid #7dd3fc; color:#fff; font-size:1rem;">
+          </div>
+          <div>
+            <label style="font-size:0.82rem; color:#bae6fd; display:block; margin-bottom:3px;">תוכן התזכורת:</label>
+            <input type="text" id="clockReminderText" placeholder="למשל: זמן מנחה, לימוד יומי..." style="width:100%; padding:7px 10px; border-radius:8px; background:rgba(255,255,255,0.14); border:1px solid #7dd3fc; color:#fff;">
+          </div>
+          <button onclick="addClockReminder()" style="width:100%; padding:8px; background:linear-gradient(135deg,#facc15,#eab308); border:none; color:#1e1b4b; border-radius:8px; cursor:pointer; font-weight:bold;">הוסף תזכורת לשעון</button>
+        </div>
+        <div style="font-size:0.82rem; color:#93c5fd; margin-bottom:4px;">תזכורות פעילות:</div>
+        <div id="clockRemindersListContainer" style="max-height:140px; overflow-y:auto;"></div>
+      </div>
+
+      <button onclick="closeGalClockSettings()" style="width:100%; margin-top:8px; padding:6px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.3); color:#fff; border-radius:6px; cursor:pointer;">סגור</button>
+    </div>
+  </div>
+
+  <!-- מודאל התראת תזכורת שעון פעילה -->
+  <div class="custom-popup-overlay" id="clockReminderAlertModal" onclick="if(event.target === this) closeClockReminderAlert();">
+    <div class="galactic-calendar-box reminder-alert-box" onclick="event.stopPropagation()">
+      <div class="alert-bird-badge">
+        <svg viewBox="0 0 64 56" width="54" height="48" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 32 L3 23 L7 31 L2 35 L15 37 Z" fill="#CA8A04" stroke="#854D0E" stroke-width="1.2"/>
+          <ellipse cx="30" cy="34" rx="16" ry="12" fill="#FACC15" stroke="#A16207" stroke-width="1.3"/>
+          <path d="M18 30 C23 23, 35 25, 34 34 C32 40, 21 41, 16 35 Z" fill="#EAB308" stroke="#854D0E" stroke-width="1.2"/>
+          <circle cx="43" cy="21" r="10.5" fill="#FACC15" stroke="#A16207" stroke-width="1.3"/>
+          <circle cx="46.5" cy="19" r="2.6" fill="#1E1B18"/>
+          <circle cx="47.3" cy="18.1" r="0.9" fill="#FFFFFF"/>
+          <path d="M52.5 18.5 L62 20.5 L52.5 22.5 Z" fill="#F97316" stroke="#9A3412" stroke-width="1"/>
+          <path d="M52.5 22.2 L59.5 24.5 L52 24.2 Z" fill="#EA580C" stroke="#9A3412" stroke-width="1"/>
+        </svg>
+      </div>
+      <div style="font-size:0.9rem; color:#fde047; font-weight:bold; margin-bottom:4px;">🔔 קו-קו! הגיע זמן התזכורת</div>
+      <div id="clockReminderAlertTime" style="font-size:1.5rem; font-weight:800; color:#7dd3fc; margin-bottom:8px;">00:00</div>
+      <div id="clockReminderAlertText" style="font-size:1.1rem; color:#ffffff; background:rgba(255,255,255,0.1); padding:10px 14px; border-radius:10px; border:1px solid rgba(250,204,21,0.45); margin-bottom:14px;"></div>
+      <button onclick="closeClockReminderAlert()" style="padding:8px 24px; background:linear-gradient(135deg,#facc15,#eab308); border:none; color:#1e1b4b; border-radius:999px; cursor:pointer; font-weight:bold;">הבנתי, סגור</button>
+    </div>
+  </div>
+
+  <!-- טעינת קבצי הסקריפט -->
+  <script src="content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,2954 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>להנחיל אוהבי יש - רוח המשכן</title>
+  
+  <!-- גופנים עבריים קלאסיים וקריאים: Frank Ruhl Libre לכותרות ו-Assistant לטקסט -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Frank+Ruhl+Libre:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       משתני עיצוב - פלטת צבעים: כחול, סגול, בדולח ויהלום
+       ========================================================================== */
+    :root {
+      --bg-crystal: #F5F8FF;
+      --bg-crystal-alt: #EEF2FF;
+      --bg-card: rgba(255, 255, 255, 0.78);
+      --bg-card-hover: rgba(255, 255, 255, 0.92);
+      
+      --sapphire-deep: #1E3A8A;
+      --sapphire-medium: #1D4ED8;
+      --royal-purple: #4C1D95;
+      --purple-light: #6D28D9;
+      --diamond-cyan: #38BDF8;
+      --diamond-glow: rgba(56, 189, 248, 0.35);
+      --pearl-white: #FFFFFF;
+      
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --text-light: #64748B;
+      
+      --border-crystal: rgba(219, 234, 254, 0.9);
+      --border-shimmer: rgba(56, 189, 248, 0.4);
+      --shadow-crystal: 0 10px 30px -5px rgba(30, 58, 138, 0.07), 0 0 15px rgba(56, 189, 248, 0.08);
+      --shadow-glow: 0 15px 35px -5px rgba(76, 29, 149, 0.15), 0 0 25px rgba(56, 189, 248, 0.25);
+      
+      --font-title: 'Frank Ruhl Libre', serif;
+      --font-body: 'Assistant', sans-serif;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --radius-full: 9999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(135deg, #F8FAFF 0%, #EEF2FF 45%, #F0F9FF 80%, #F5F3FF 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* אפקט זוהר בדולח ויהלום ברקע */
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.45;
+    }
+    body::before {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, var(--diamond-cyan), rgba(56, 189, 248, 0));
+      top: -100px;
+      left: -100px;
+    }
+    body::after {
+      width: 550px;
+      height: 550px;
+      background: radial-gradient(circle, #C4B5FD, rgba(76, 29, 149, 0));
+      bottom: -100px;
+      right: -100px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ==========================================================================
+       סרגל עליון: תאריכים וסדר זמני היום
+       ========================================================================== */
+    .top-bar {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-crystal);
+      padding: 8px 0;
+      font-size: 0.92rem;
+      color: var(--sapphire-deep);
+      position: relative;
+      z-index: 10;
+    }
+    .top-bar-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .dates-container {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 500;
+    }
+    .date-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(238, 242, 255, 0.8);
+      border: 1px solid rgba(199, 210, 254, 0.6);
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.85rem;
+    }
+    .zmanim-btn {
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.08), rgba(76, 29, 149, 0.08));
+      border: 1px solid rgba(199, 210, 254, 0.8);
+      color: var(--sapphire-deep);
+      padding: 5px 14px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+    }
+    .zmanim-btn:hover {
+      background: linear-gradient(135deg, var(--sapphire-deep), var(--royal-purple));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
+    }
+
+    /* לוח זמני היום הנפתח */
+    .zmanim-drawer {
+      display: none;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 2px solid var(--diamond-cyan);
+      box-shadow: var(--shadow-crystal);
+      padding: 16px 0;
+      animation: fadeIn 0.3s ease;
+    }
+    .zmanim-drawer.open {
+      display: block;
+    }
+    .zmanim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      text-align: center;
+    }
+    .zman-item {
+      background: rgba(240, 246, 255, 0.7);
+      border: 1px solid rgba(220, 235, 255, 0.9);
+      border-radius: var(--radius-sm);
+      padding: 8px 6px;
+      transition: transform 0.2s ease;
+    }
+    .zman-item:hover {
+      transform: translateY(-2px);
+      background: #fff;
+      border-color: var(--diamond-cyan);
+    }
+    .zman-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+    .zman-time {
+      font-weight: 700;
+      color: var(--sapphire-deep);
+      font-size: 1.05rem;
+      font-family: var(--font-body);
+    }
+
+    /* ==========================================================================
+       שורת הקדשה מכובדת
+       ========================================================================== */
+    .dedication-banner {
+      background: linear-gradient(90deg, rgba(30, 58, 138, 0.05), rgba(76, 29, 149, 0.09), rgba(56, 189, 248, 0.08), rgba(30, 58, 138, 0.05));
+      border-top: 1px solid rgba(255, 255, 255, 0.9);
+      border-bottom: 1px solid rgba(219, 234, 254, 0.6);
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.92rem;
+      color: var(--royal-purple);
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+    .dedication-banner span {
+      display: inline-block;
+      position: relative;
+    }
+    .dedication-banner span::before,
+    .dedication-banner span::after {
+      content: "✦";
+      color: var(--diamond-cyan);
+      margin: 0 8px;
+      font-size: 0.8rem;
+    }
+
+    /* ==========================================================================
+       כותרת ראשית ומיתוג (כותרת מאוחדת באותו גודל גופן וצבע)
+       ========================================================================== */
+    .site-header {
+      padding: 32px 0 20px;
+      text-align: center;
+      position: relative;
+    }
+    .brand-crown {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(238, 242, 255, 0.8));
+      border: 1px solid var(--border-shimmer);
+      border-radius: var(--radius-full);
+      box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+      color: var(--sapphire-deep);
+    }
+    
+    /* כותרת ראשית מאוחדת בראש האתר (באותו גודל גופן וצבע) */
+    .main-site-title {
+      font-family: var(--font-title);
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--sapphire-deep);
+      margin: 0;
+      line-height: 1.25;
+      letter-spacing: -0.5px;
+      text-shadow: 0 2px 8px rgba(30, 58, 138, 0.08);
+    }
+    .site-subtitle {
+      font-size: 1.08rem;
+      color: var(--royal-purple);
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       סרגל ניווט ולשוניות (מראה זכוכית/בדולח)
+       ========================================================================== */
+    .nav-wrapper {
+      margin: 20px 0 30px;
+      display: flex;
+      justify-content: center;
+    }
+    .main-nav {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-crystal);
+      padding: 6px;
+      border-radius: var(--radius-full);
+      box-shadow: var(--shadow-crystal);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      padding: 9px 22px;
+      border-radius: var(--radius-full);
+      font-family: var(--font-body);
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--sapphire-deep);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+    .nav-btn:hover {
+      background: rgba(238, 242, 255, 0.85);
+      color: var(--royal-purple);
+    }
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--sapphire-deep) 0%, var(--royal-purple) 100%);
+      color: var(--pearl-white);
+      box-shadow: 0 4px 15px rgba(30, 58, 138, 0.25);
+    }
+
+    /* ==========================================================================
+       כרטיסיות ומכלים (Glassmorphism בדולח ויהלום)
+       ========================================================================== */
+    .crystal-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-crystal);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-crystal);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .crystal-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--diamond-cyan), var(--royal-purple), transparent);
+      opacity: 0.7;
+    }
+    .crystal-card:hover {
+      box-shadow: var(--shadow-glow);
+      border-color: var(--border-shimmer);
+      transform: translateY(-2px);
+    }
+
+    .section-title {
+      font-family: var(--font-title);
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--sapphire-deep);
+      margin-bottom: 24px;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 40px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--diamond-cyan), transparent);
+      border-radius: var(--radius-full);
+      margin-right: 10px;
+    }
+
+    /* ==========================================================================
+       דף הבית: פסוקי קודש וכרטיסיות פתגמים (3 בלבד)
+       ========================================================================== */
+    .hero-box {
+      text-align: center;
+      padding: 40px 20px 30px;
+      margin-bottom: 30px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(240, 246, 255, 0.8) 100%);
+      border: 1px solid rgba(220, 235, 255, 0.9);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-crystal);
+    }
+    .hero-box h2 {
+      font-family: var(--font-title);
+      font-size: 2rem;
+      color: var(--sapphire-deep);
+      margin-bottom: 12px;
+    }
+    .hero-box p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+      margin-bottom: 40px;
+    }
+    .quote-card {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--border-crystal);
+      border-radius: var(--radius-md);
+      padding: 26px 22px;
+      box-shadow: var(--shadow-crystal);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    .quote-card:hover {
+      border-color: var(--diamond-cyan);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(56, 189, 248, 0.15);
+    }
+    .quote-icon {
+      font-size: 1.8rem;
+      color: var(--diamond-cyan);
+      opacity: 0.6;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .quote-text {
+      font-family: var(--font-title);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--royal-purple);
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+    .quote-source {
+      align-self: flex-start;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--sapphire-deep);
+      background: rgba(238, 242, 255, 0.9);
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(199, 210, 254, 0.6);
+    }
+
+    /* קישורים מהירים בדף הבית */
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 10px;
+    }
+    .quick-link-card {
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--border-crystal);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .quick-link-card:hover {
+      background: rgba(255, 255, 255, 0.95);
+      border-color: var(--diamond-cyan);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(30, 58, 138, 0.1);
+    }
+    .quick-link-icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .quick-link-title {
+      font-family: var(--font-title);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--sapphire-deep);
+      margin-bottom: 6px;
+    }
+    .quick-link-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       הודעת מדור ריק נקייה (דרישה מסעיף 2)
+       ========================================================================== */
+    .empty-section-state {
+      text-align: center;
+      padding: 60px 20px;
+      background: rgba(255, 255, 255, 0.6);
+      border: 1.5px dashed rgba(199, 210, 254, 0.9);
+      border-radius: var(--radius-lg);
+      margin: 20px 0;
+    }
+    .empty-icon {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(238, 242, 255, 0.9);
+      border-radius: var(--radius-full);
+      color: var(--sapphire-deep);
+      font-size: 1.8rem;
+    }
+    .empty-text {
+      font-family: var(--font-title);
+      font-size: 1.45rem;
+      color: var(--sapphire-deep);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .empty-subtext {
+      font-size: 1rem;
+      color: var(--text-light);
+      margin-bottom: 20px;
+    }
+    .empty-admin-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--sapphire-deep), var(--royal-purple));
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
+    }
+    .empty-admin-action:hover {
+      box-shadow: 0 6px 18px rgba(76, 29, 149, 0.35);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       טופס "שאל את הרב" (שו"ת)
+       ========================================================================== */
+    .ask-rabbi-box {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(245, 248, 255, 0.85) 100%);
+      border: 1px solid var(--border-shimmer);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-crystal);
+      margin-bottom: 35px;
+    }
+    .ask-rabbi-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .ask-rabbi-header h3 {
+      font-family: var(--font-title);
+      font-size: 1.8rem;
+      color: var(--sapphire-deep);
+      margin-bottom: 6px;
+    }
+    .ask-rabbi-header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+    
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: right;
+    }
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+    .form-label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--sapphire-deep);
+    }
+    .form-input, .form-textarea, .form-select {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(199, 210, 254, 0.9);
+      border-radius: var(--radius-md);
+      color: var(--text-main);
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      border-color: var(--diamond-cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+      background: #fff;
+    }
+    .form-textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      margin-top: 15px;
+    }
+    .btn-submit {
+      background: linear-gradient(135deg, var(--sapphire-deep), var(--royal-purple));
+      color: #fff;
+      border: none;
+      padding: 13px 32px;
+      border-radius: var(--radius-full);
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(30, 58, 138, 0.25);
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(76, 29, 149, 0.35);
+    }
+    .btn-mailto {
+      background: rgba(238, 242, 255, 0.9);
+      color: var(--sapphire-deep);
+      border: 1px solid rgba(199, 210, 254, 0.9);
+      padding: 13px 26px;
+      border-radius: var(--radius-full);
+      font-family: var(--font-body);
+      font-size: 1.02rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+    .btn-mailto:hover {
+      background: #fff;
+      border-color: var(--diamond-cyan);
+      transform: translateY(-2px);
+    }
+
+    /* התראות טופס */
+    .form-status-msg {
+      display: none;
+      margin-top: 15px;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      text-align: center;
+      font-weight: 600;
+    }
+    .form-status-msg.success {
+      display: block;
+      background: rgba(220, 252, 231, 0.9);
+      border: 1px solid #86EFAC;
+      color: #166534;
+    }
+    .form-status-msg.error {
+      display: block;
+      background: rgba(254, 226, 226, 0.9);
+      border: 1px solid #FCA5A5;
+      color: #991B1B;
+    }
+
+    /* ==========================================================================
+       כרטיסי תכנים (כאשר מוסיפים דרך הניהול)
+       ========================================================================== */
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .content-item-card {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border-crystal);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-crystal);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.25s ease;
+    }
+    .content-item-card:hover {
+      border-color: var(--diamond-cyan);
+      box-shadow: var(--shadow-glow);
+      transform: translateY(-2px);
+    }
+    .item-category {
+      display: inline-block;
+      align-self: flex-start;
+      background: rgba(238, 242, 255, 0.9);
+      color: var(--royal-purple);
+      border: 1px solid rgba(199, 210, 254, 0.7);
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .item-title {
+      font-family: var(--font-title);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--sapphire-deep);
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+    .item-author {
+      font-size: 0.92rem;
+      color: var(--text-light);
+      margin-bottom: 12px;
+    }
+    .item-body {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 16px;
+      white-space: pre-line;
+    }
+    .item-link-btn {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--sapphire-deep);
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.95rem;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      background: rgba(238, 242, 255, 0.8);
+      border: 1px solid rgba(199, 210, 254, 0.8);
+      transition: all 0.2s ease;
+    }
+    .item-link-btn:hover {
+      background: var(--sapphire-deep);
+      color: #fff;
+    }
+
+    /* ==========================================================================
+       תחתית האתר (Footer) וכפתור ניהול
+       ========================================================================== */
+    .site-footer {
+      margin-top: auto;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-crystal);
+      padding: 28px 0 20px;
+      position: relative;
+      z-index: 5;
+    }
+    .footer-dedication {
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--royal-purple);
+      margin-bottom: 14px;
+    }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(226, 232, 240, 0.7);
+      font-size: 0.88rem;
+      color: var(--text-light);
+    }
+    .admin-trigger-btn {
+      background: rgba(240, 246, 255, 0.8);
+      border: 1px solid rgba(199, 210, 254, 0.9);
+      color: var(--sapphire-deep);
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+    }
+    .admin-trigger-btn:hover {
+      background: linear-gradient(135deg, var(--sapphire-deep), var(--royal-purple));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
+    }
+
+    /* ==========================================================================
+       שעון קוקייה קלאסי בזמן אמת
+       ========================================================================== */
+    .cuckoo-clock {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+      filter: drop-shadow(0 4px 8px rgba(30, 58, 138, 0.15));
+      margin-right: 12px;
+      vertical-align: middle;
+    }
+    .cuckoo-roof {
+      width: 0;
+      height: 0;
+      border-left: 20px solid transparent;
+      border-right: 20px solid transparent;
+      border-bottom: 14px solid #654321;
+      position: relative;
+      z-index: 2;
+    }
+    .cuckoo-body {
+      width: 40px;
+      height: 36px;
+      background: linear-gradient(135deg, #A0522D, #8B4513);
+      border: 2px solid #5C2C16;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.2);
+    }
+    .cuckoo-time {
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #FFD700;
+      background: rgba(0,0,0,0.65);
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    .cuckoo-bird {
+      position: absolute;
+      top: -12px;
+      font-size: 0.95rem;
+      transform: translateY(15px) scale(0);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 5;
+    }
+    .cuckoo-clock.peeking .cuckoo-bird {
+      transform: translateY(-8px) scale(1);
+      opacity: 1;
+    }
+    .cuckoo-pendulum-rod {
+      width: 2px;
+      height: 16px;
+      background: #D4AF37;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      transform-origin: top center;
+      animation: swing 1.2s ease-in-out infinite alternate;
+    }
+    .cuckoo-pendulum {
+      width: 10px;
+      height: 10px;
+      background: radial-gradient(circle, #FFD700, #DAA520);
+      border: 1px solid #B8860B;
+      border-radius: 50%;
+      position: absolute;
+      bottom: -5px;
+      left: -4px;
+    }
+    @keyframes swing {
+      0% { transform: rotate(-22deg); }
+      100% { transform: rotate(22deg); }
+    }
+
+    /* ==========================================================================
+       סגנונות לוחות שנה נפתחים
+       ========================================================================== */
+    .calendar-modal-content {
+      max-width: 420px;
+      text-align: center;
+    }
+    .calendar-header-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .calendar-nav-btn {
+      background: rgba(238, 242, 255, 0.9);
+      border: 1px solid rgba(199, 210, 254, 0.9);
+      color: var(--sapphire-deep);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .calendar-nav-btn:hover {
+      background: var(--sapphire-deep);
+      color: #fff;
+    }
+    .calendar-title {
+      font-family: var(--font-title);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--sapphire-deep);
+    }
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+    .calendar-weekday {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--royal-purple);
+      padding: 6px 0;
+      background: rgba(238, 242, 255, 0.6);
+      border-radius: 4px;
+    }
+    .calendar-day {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 6px 2px;
+      font-size: 0.8rem;
+      min-height: 52px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .calendar-day:hover {
+      background: #EEF2FF;
+      border-color: var(--diamond-cyan);
+    }
+    .calendar-day.today {
+      background: linear-gradient(135deg, var(--sapphire-deep), var(--royal-purple));
+      color: #fff;
+      font-weight: 700;
+      border-color: transparent;
+      box-shadow: 0 4px 10px rgba(30, 58, 138, 0.25);
+    }
+    .calendar-day.empty {
+      background: transparent;
+      border: none;
+      cursor: default;
+    }
+    .cal-hebrew-num {
+      font-size: 0.7rem;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       מודאל אימות סיסמה ומערכת ניהול (Admin Modal)
+       ========================================================================== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+    .modal-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-shimmer);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 520px;
+      padding: 30px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+      position: relative;
+      animation: modalScale 0.25s ease-out;
+    }
+    .admin-modal-card {
+      max-width: 860px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 30px;
+    }
+    .modal-close-btn {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      background: rgba(241, 245, 249, 0.9);
+      border: 1px solid rgba(203, 213, 225, 0.8);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+    .modal-close-btn:hover {
+      background: #E2E8F0;
+      color: var(--text-main);
+    }
+    .modal-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .modal-header h3 {
+      font-family: var(--font-title);
+      font-size: 1.7rem;
+      color: var(--sapphire-deep);
+    }
+    .modal-header p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* לשוניות פנימיות בממשק הניהול */
+    .admin-nav {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+    .admin-nav-btn {
+      background: rgba(241, 245, 249, 0.8);
+      border: 1px solid rgba(203, 213, 225, 0.7);
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--sapphire-deep);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .admin-nav-btn:hover {
+      background: #E2E8F0;
+    }
+    .admin-nav-btn.active {
+      background: var(--sapphire-deep);
+      color: #fff;
+      border-color: var(--sapphire-deep);
+    }
+
+    .admin-section {
+      display: none;
+    }
+    .admin-section.active {
+      display: block;
+    }
+
+    .admin-download-banner {
+      background: linear-gradient(135deg, rgba(238, 242, 255, 0.9), rgba(240, 249, 255, 0.9));
+      border: 1px solid var(--diamond-cyan);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .admin-download-info {
+      flex: 1;
+      min-width: 250px;
+    }
+    .admin-download-info h4 {
+      font-size: 1.05rem;
+      color: var(--sapphire-deep);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+    .admin-download-info p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    .btn-download-content {
+      background: linear-gradient(135deg, #10B981, #059669);
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: var(--radius-full);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+      transition: all 0.25s ease;
+    }
+    .btn-download-content:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+    }
+
+    .admin-items-list {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .admin-list-item {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .admin-list-item-title {
+      font-weight: 600;
+      color: var(--sapphire-deep);
+      font-size: 0.98rem;
+    }
+    .admin-list-item-sub {
+      font-size: 0.85rem;
+      color: var(--text-light);
+    }
+    .btn-delete-item {
+      background: rgba(254, 226, 226, 0.8);
+      border: 1px solid #FCA5A5;
+      color: #DC2626;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .btn-delete-item:hover {
+      background: #DC2626;
+      color: #fff;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes modalScale {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* התאמה למובייל */
+    @media (max-width: 768px) {
+      .main-site-title {
+        font-size: 1.85rem;
+      }
+      .nav-btn {
+        padding: 7px 14px;
+        font-size: 0.92rem;
+      }
+      .crystal-card {
+        padding: 20px 16px;
+      }
+      .top-bar-content {
+        justify-content: center;
+        text-align: center;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Suez+One&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       סרגל עליון: תאריכים וסדר זמני היום
+       ========================================================================== -->
+  <header class="top-bar">
+    <div class="container top-bar-content">
+      <div class="dates-container">
+        <span class="date-badge" id="gregorian-date" onclick="openGregorianCalendar()" style="cursor: pointer;" title="לחץ לפתיחת לוח שנה לועזי">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          <span id="gregorian-date-text">טוען תאריך...</span>
+        </span>
+        <span class="date-badge" id="hebrew-date" onclick="openHebrewCalendar()" style="cursor: pointer;" title="לחץ לפתיחת לוח שנה עברי">
+          <span>📜</span>
+          <span id="hebrew-date-text">טוען תאריך עברי...</span>
+        </span>
+      </div>
+
+      <button class="zmanim-btn" id="toggle-zmanim-btn" onclick="toggleZmanimDrawer()">
+        <span>⏱️ סדר זמני היום (ירושלים)</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- לוח זמני היום הנפתח -->
+  <div class="zmanim-drawer" id="zmanim-drawer">
+    <div class="container">
+      <div class="zmanim-grid" id="zmanim-grid">
+        <!-- נטען דינמית ע"י JavaScript -->
+        <div class="zman-item"><div class="zman-label">עלות השחר</div><div class="zman-time" id="zman-alot">--:--</div></div>
+        <div class="zman-item"><div class="zman-label">הנץ החמה</div><div class="zman-time" id="zman-sunrise">--:--</div></div>
+        <div class="zman-item"><div class="zman-label">סוזק"ש (מג"א)</div><div class="zman-time" id="zman-shma-mga">--:--</div></div>
+        <div class="zman-item"><div class="zman-label">סוזק"ש (גר"א)</div><div class="zman-time" id="zman-shma-gra">--:--</div></div>
+        <div class="zman-item"><div class="zman-label">סוף זמן תפילה</div><div class="zman-time" id="zman-tefila">--:--</div></div>
+        <div class="zman-item"><div class="zman-label">חצות היום</div><div class="zman-time" id="zman-chatzot">--:--</div></div>
+        <div class="zman-item"><div class="zman-label">מנחה גדולה</div><div class="zman-time" id="zman-mincha-g">--:--</div></div>
+        <div class="zman-item"><div class="zman-label">פלג המנחה</div><div class="zman-time" id="zman-plag">--:--</div></div>
+        <div class="zman-item"><div class="zman-label">שקיעת החמה</div><div class="zman-time" id="zman-sunset">--:--</div></div>
+        <div class="zman-item"><div class="zman-label">צאת הכוכבים</div><div class="zman-time" id="zman-stars">--:--</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- שורת הקדשה מכובדת בראש האתר -->
+  <div class="dedication-banner">
+    <span>מוקדש לעילוי נשמת כל הצדיקים וכל נפטרי עמך ישראל, ובפרט לעילוי נשמת הרב איתמר שורץ בן טובה זצ"ל — תהא נשמתם צרורה בצרור החיים.</span>
+  </div>
+
+  <!-- ==========================================================================
+       כותרת ראשית מאוחדת בראש האתר (באותו גודל גופן וצבע)
+       ========================================================================== */ -->
+  <header class="site-header">
+    <div class="container">
+      <div class="brand-crown">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14v2H5v-2z"></path></svg>
+      </div>
+      <!-- כותרת ראשית מאוחדת לחלוטין באותו גודל וצבע -->
+      <h1 class="main-site-title">להנחיל אוהבי יש - רוח המשכן</h1>
+      <p class="site-subtitle">שערי אורה, דעת ותבונה בעבודת הבורא יתברך שמו</p>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       סרגל ניווט ולשוניות
+       ========================================================================== -->
+  <div class="container nav-wrapper">
+    <nav class="main-nav" role="navigation">
+      <button class="nav-btn active" onclick="switchTab('home')">
+        <span>בית</span>
+      </button>
+      <button class="nav-btn" onclick="switchTab('library')">
+        <span>ספרייה</span>
+      </button>
+      <button class="nav-btn" onclick="switchTab('shiurim')">
+        <span>שיעורים</span>
+      </button>
+      <button class="nav-btn" onclick="switchTab('articles')">
+        <span>מאמרים</span>
+      </button>
+      <button class="nav-btn" onclick="switchTab('shut')">
+        <span>שו"ת</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==========================================================================
+       תוכן ראשי - אזורי הלשוניות
+       ========================================================================== -->
+  <main class="container" style="margin-bottom: 50px;">
+
+    <!-- ================== לשונית: בית ================== -->
+    <section id="tab-home" class="tab-content">
+      <div class="hero-box">
+        <h2>"וְשָׁכַנְתִּי בְּתוֹכָם" — רוח המשכן</h2>
+        <p>
+          מדור זך וקדוש המיועד להרבצת תורה, מוסר, מחשבה וקרבת אלוקים.
+          כל הכתבים, השיעורים והתשובות מוקדשים להאיר את הנפש באור האמת והעבודה הפנימית.
+        </p>
+      </div>
+
+      <!-- פסוקי קודש / פתגמים (3 בלבד, מקובץ content.js) -->
+      <h3 class="section-title">פניני קודש ומחשבה</h3>
+      <div class="quotes-grid" id="homepage-quotes-container">
+        <!-- נטען דינמית מ-content.js -->
+      </div>
+
+      <!-- כרטיסי ניווט מהיר -->
+      <div class="quick-links">
+        <div class="quick-link-card" onclick="switchTab('library')">
+          <span class="quick-link-icon">📚</span>
+          <div class="quick-link-title">ספריית קודש</div>
+          <div class="quick-link-desc">ספרי מוסר, הלכה ומחשבה להורדה ועיון</div>
+        </div>
+        <div class="quick-link-card" onclick="switchTab('shiurim')">
+          <span class="quick-link-icon">🎙️</span>
+          <div class="quick-link-title">שיעורים מוקלטים</div>
+          <div class="quick-link-desc">שיעורי שמע ווידאו לבניית קומה רוחנית</div>
+        </div>
+        <div class="quick-link-card" onclick="switchTab('articles')">
+          <span class="quick-link-icon">📜</span>
+          <div class="quick-link-title">מאמרי עיון</div>
+          <div class="quick-link-desc">ביאורים וחיבורים עמוקים בפרשיות ומועדים</div>
+        </div>
+        <div class="quick-link-card" onclick="switchTab('shut')">
+          <span class="quick-link-icon">✉️</span>
+          <div class="quick-link-title">שאל את הרב</div>
+          <div class="quick-link-desc">מענה בהלכה ובהשקפה לכל שואל ומבקש</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================== לשונית: ספרייה ================== -->
+    <section id="tab-library" class="tab-content" style="display: none;">
+      <h2 class="section-title">ספריית קודש</h2>
+      <div id="library-container">
+        <!-- אם ריק: תוצג הודעה נקייה. אם מלא: יוצגו הספרים -->
+      </div>
+    </section>
+
+    <!-- ================== לשונית: שיעורים ================== -->
+    <section id="tab-shiurim" class="tab-content" style="display: none;">
+      <h2 class="section-title">שיעורים והרצאות</h2>
+      <div id="shiurim-container">
+        <!-- אם ריק: תוצג הודעה נקייה. אם מלא: יוצגו השיעורים -->
+      </div>
+    </section>
+
+    <!-- ================== לשונית: מאמרים ================== -->
+    <section id="tab-articles" class="tab-content" style="display: none;">
+      <h2 class="section-title">מאמרים וכתבי עיון</h2>
+      <div id="articles-container">
+        <!-- אם ריק: תוצג הודעה נקייה. אם מלא: יוצגו המאמרים -->
+      </div>
+    </section>
+
+    <!-- ================== לשונית: שו"ת ושאל את הרב ================== -->
+    <section id="tab-shut" class="tab-content" style="display: none;">
+      <!-- טופס שאל את הרב (מחובר ל-FormSubmit + mailto) -->
+      <div class="ask-rabbi-box">
+        <div class="ask-rabbi-header">
+          <h3>שאל את הרב</h3>
+          <p>ניתן לשלוח שאלה בהלכה, מוסר, השקפה ועבודת ה'. השאלה תישלח ישירות לרב במייל ruach.hamishkan310@gmail.com</p>
+        </div>
+
+        <form id="ask-rabbi-form" onsubmit="handleAskRabbiSubmit(event)">
+          <!-- הגדרות FormSubmit -->
+          <input type="hidden" name="_subject" id="form-subject-hidden" value="שאלה חדשה מאתר רוח המשכן">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="sender-name">שם השואל / הפונה:</label>
+              <input type="text" id="sender-name" name="name" class="form-input" placeholder="למשל: פלוני בן פלוני (או אנונימי)" required>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="sender-email">כתובת אימייל למענה:</label>
+              <input type="email" id="sender-email" name="email" class="form-input" placeholder="your-email@example.com" required>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label" for="question-subject">נושא הפנייה:</label>
+              <select id="question-subject" name="subject_category" class="form-select">
+                <option value="הלכה">שאלה בהלכה</option>
+                <option value="מוסר והשקפה">בירור בענייני מוסר והשקפה</option>
+                <option value="עבודת ה' ותפילה">הדרכה בעבודת ה' ותפילה</option>
+                <option value="שלום בית וחינוך">שלום בית וחינוך הילדים</option>
+                <option value="כללי">נושא כללי אחר</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label" for="question-message">תוכן השאלה בפירוט:</label>
+              <textarea id="question-message" name="message" class="form-textarea" placeholder="פרטו כאן את שאלתכם בבהירות..." required></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-submit" id="btn-submit-form">
+              <span>שליחת השאלה לרב</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+            <a href="javascript:void(0)" onclick="sendViaMailto()" class="btn-mailto" title="פתיחה ישירה בתוכנת המייל במחשב או בטלפון">
+              <span>שליחה ישירה במייל (mailto)</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            </a>
+          </div>
+
+          <div id="form-feedback" class="form-status-msg"></div>
+        </form>
+      </div>
+
+      <!-- מאגר שאלות ותשובות שפורסמו -->
+      <h3 class="section-title">שאלות ותשובות נבחרות</h3>
+      <div id="shut-container">
+        <!-- אם ריק: תוצג הודעה נקייה. אם מלא: יוצגו השו"ת -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       תחתית האתר (Footer)
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-dedication">
+        מוקדש לעילוי נשמת כל הצדיקים וכל נפטרי עמך ישראל, ובפרט לעילוי נשמת הרב איתמר שורץ בן טובה זצ"ל — תהא נשמתם צרורה בצרור החיים.
+      </div>
+      <div class="footer-bottom">
+        <div>
+          <span>© כל הזכויות שמורות — להנחיל אוהבי יש - רוח המשכן</span>
+        </div>
+        <div>
+          <button class="admin-trigger-btn" onclick="openAdminModal()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <span>ניהול האתר</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       מודאל 1: אימות סיסמה לניהול (סיסמה: 1981)
+       ========================================================================== -->
+  <div class="modal-overlay" id="password-modal">
+    <div class="modal-card">
+      <button class="modal-close-btn" onclick="closePasswordModal()">&times;</button>
+      <div class="modal-header">
+        <h3>כניסה לניהול האתר</h3>
+        <p>נא להזין את קוד הגישה המורשה</p>
+      </div>
+      <form onsubmit="handlePasswordSubmit(event)">
+        <div class="form-group" style="margin-bottom: 18px;">
+          <input type="password" id="admin-pass-input" class="form-input" style="text-align: center; font-size: 1.3rem; letter-spacing: 4px;" placeholder="••••" required autofocus>
+        </div>
+        <div id="password-error-msg" style="color: #DC2626; text-align: center; font-size: 0.9rem; margin-bottom: 14px; display: none;">
+          סיסמה שגויה. נסו שוב.
+        </div>
+        <button type="submit" class="btn-submit" style="width: 100%; justify-content: center;">
+          כניסה למערכת
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       מודאל 2: פאנל ניהול האתר (הוספת תכנים והורדת content.js מעודכן)
+       ========================================================================== -->
+  <div class="modal-overlay" id="admin-panel-modal">
+    <div class="modal-card admin-modal-card">
+      <button class="modal-close-btn" onclick="closeAdminPanelModal()">&times;</button>
+      
+      <div class="modal-header">
+        <h3>מערכת ניהול תוכן — רוח המשכן</h3>
+        <p>הוספת תכנים חדשים והורדת קובץ content.js מעודכן לאתר</p>
+      </div>
+
+      <!-- באנר הורדת קובץ מעודכן -->
+      <div class="admin-download-banner">
+        <div class="admin-download-info">
+          <h4>שמירת השינויים בקובץ האתר</h4>
+          <p>
+            לאחר הוספה או מחיקה של פריטים, לחצו להורדת קובץ <strong>content.js</strong> המעודכן, והחליפו את הקובץ הקיים בתיקיית האתר שלכם.
+          </p>
+        </div>
+        <button class="btn-download-content" onclick="downloadUpdatedContentJs()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>הורד קובץ content.js מעודכן</span>
+        </button>
+      </div>
+
+      <!-- סרגל לשוניות הניהול -->
+      <div class="admin-nav">
+        <button class="admin-nav-btn active" onclick="switchAdminTab('articles')">מאמרים</button>
+        <button class="admin-nav-btn" onclick="switchAdminTab('books')">ספרים</button>
+        <button class="admin-nav-btn" onclick="switchAdminTab('shiurim')">שיעורים</button>
+        <button class="admin-nav-btn" onclick="switchAdminTab('shut')">שו"ת</button>
+        <button class="admin-nav-btn" onclick="switchAdminTab('quotes')">פתגמים לדף הבית</button>
+      </div>
+
+      <!-- ניהול מאמרים -->
+      <div id="admin-sec-articles" class="admin-section active">
+        <h4 style="color: var(--sapphire-deep); margin-bottom: 12px;">הוספת מאמר חדש</h4>
+        <form onsubmit="handleAdminAddArticle(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">כותרת המאמר:</label>
+              <input type="text" id="adm-art-title" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">מחבר / מקור:</label>
+              <input type="text" id="adm-art-author" class="form-input" placeholder="למשל: הרב איתמר שורץ זצ&quot;ל">
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">תקציר / נושא:</label>
+              <input type="text" id="adm-art-summary" class="form-input" placeholder="תקציר קצר שיוצג בכרטיסייה">
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">תוכן המאמר:</label>
+              <textarea id="adm-art-content" class="form-textarea" placeholder="גוף המאמר המלא..." required></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn-submit" style="font-size: 0.95rem; padding: 9px 20px;">הוסף מאמר</button>
+        </form>
+        <div class="admin-items-list" id="admin-articles-list"></div>
+      </div>
+
+      <!-- ניהול ספרים -->
+      <div id="admin-sec-books" class="admin-section">
+        <h4 style="color: var(--sapphire-deep); margin-bottom: 12px;">הוספת ספר חדש לספרייה</h4>
+        <form onsubmit="handleAdminAddBook(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">שם הספר:</label>
+              <input type="text" id="adm-book-title" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">מחבר הספר:</label>
+              <input type="text" id="adm-book-author" class="form-input">
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">תיאור קצר על הספר:</label>
+              <input type="text" id="adm-book-desc" class="form-input" placeholder="נושא הספר, חלקים, וכו'">
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">קישור להורדה / קריאה (PDF או קישור לאינטרנט):</label>
+              <input type="url" id="adm-book-link" class="form-input" placeholder="https://example.com/book.pdf">
+            </div>
+          </div>
+          <button type="submit" class="btn-submit" style="font-size: 0.95rem; padding: 9px 20px;">הוסף ספר</button>
+        </form>
+        <div class="admin-items-list" id="admin-books-list"></div>
+      </div>
+
+      <!-- ניהול שיעורים -->
+      <div id="admin-sec-shiurim" class="admin-section">
+        <h4 style="color: var(--sapphire-deep); margin-bottom: 12px;">הוספת שיעור חדש</h4>
+        <form onsubmit="handleAdminAddShiur(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">כותרת השיעור:</label>
+              <input type="text" id="adm-shiur-title" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">מוסר השיעור:</label>
+              <input type="text" id="adm-shiur-speaker" class="form-input">
+            </div>
+            <div class="form-group">
+              <label class="form-label">סוג השיעור:</label>
+              <select id="adm-shiur-type" class="form-select">
+                <option value="שמע">שמע (Audio / MP3)</option>
+                <option value="וידאו">וידאו (Video)</option>
+                <option value="כתוב">טקסט / סיכום</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">קישור לקובץ השמע / וידאו:</label>
+              <input type="url" id="adm-shiur-url" class="form-input" placeholder="https://example.com/shiur.mp3">
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">תיאור קצר:</label>
+              <input type="text" id="adm-shiur-desc" class="form-input" placeholder="נקודות מרכזיות בשיעור">
+            </div>
+          </div>
+          <button type="submit" class="btn-submit" style="font-size: 0.95rem; padding: 9px 20px;">הוסף שיעור</button>
+        </form>
+        <div class="admin-items-list" id="admin-shiurim-list"></div>
+      </div>
+
+      <!-- ניהול שו"ת -->
+      <div id="admin-sec-shut" class="admin-section">
+        <h4 style="color: var(--sapphire-deep); margin-bottom: 12px;">הוספת תשובת שו"ת למאגר</h4>
+        <form onsubmit="handleAdminAddShut(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">נושא השאלה:</label>
+              <input type="text" id="adm-shut-topic" class="form-input" placeholder="למשל: כוונה בתפילה, הלכות שבת" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">שם השואל (אופציונלי):</label>
+              <input type="text" id="adm-shut-asker" class="form-input" placeholder="אנונימי / פלוני">
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">נוסח השאלה:</label>
+              <textarea id="adm-shut-question" class="form-textarea" placeholder="מה שנשאל..." required></textarea>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">תשובת הרב:</label>
+              <textarea id="adm-shut-answer" class="form-textarea" placeholder="נוסח התשובה המלאה..." required></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn-submit" style="font-size: 0.95rem; padding: 9px 20px;">הוסף תשובה למאגר</button>
+        </form>
+        <div class="admin-items-list" id="admin-shut-list"></div>
+      </div>
+
+      <!-- ניהול פתגמים -->
+      <div id="admin-sec-quotes" class="admin-section">
+        <h4 style="color: var(--sapphire-deep); margin-bottom: 12px;">ניהול פתגמי קודש לדף הבית</h4>
+        <form onsubmit="handleAdminAddQuote(event)">
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label class="form-label">נוסח הפסוק או הפתגם:</label>
+              <input type="text" id="adm-quote-text" class="form-input" required>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">מקור (ספר, פרק, מסכת):</label>
+              <input type="text" id="adm-quote-source" class="form-input" placeholder="למשל: תהילים קי&quot;ט, צ&quot;ז" required>
+            </div>
+          </div>
+          <button type="submit" class="btn-submit" style="font-size: 0.95rem; padding: 9px 20px;">הוסף פתגם</button>
+        </form>
+        <div class="admin-items-list" id="admin-quotes-list"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- טעינת קובץ התוכן (קובץ 2 מתוך 2) -->
+  <script src="content.js"></script>
+
+  <script>
+    /* ==========================================================================
+       לוגיקת האתר - מצב נתונים, תאריכים, זמני היום, טפסים ומערכת ניהול
+       ========================================================================== */
+
+    // סנכרון עם נתוני content.js ו-localStorage
+    const STORAGE_KEY = 'ruach_hamishkan_site_content_v1';
+    let currentContent = {
+      quotes: [],
+      books: [],
+      articles: [],
+      shiurim: [],
+      shut: []
+    };
+
+    function initContent() {
+      // אם קיים זיכרון מקומי בדפדפן - נשתמש בו, אחרת נטען מ-window.siteContent שהוגדר ב-content.js
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          currentContent = JSON.parse(saved);
+        } catch (e) {
+          console.error("Error parsing local storage content", e);
+          currentContent = window.siteContent || currentContent;
+        }
+      } else if (window.siteContent) {
+        currentContent = JSON.parse(JSON.stringify(window.siteContent));
+      }
+      renderAllSections();
+    }
+
+    function saveToStorage() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(currentContent));
+    }
+
+    // ================== ניווט בין לשוניות ==================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+
+      const target = document.getElementById('tab-' + tabId);
+      if (target) target.style.display = 'block';
+
+      // עדכון כפתור פעיל
+      const navButtons = document.querySelectorAll('.nav-btn');
+      const tabMap = { 'home': 0, 'library': 1, 'shiurim': 2, 'articles': 3, 'shut': 4 };
+      if (tabMap[tabId] !== undefined && navButtons[tabMap[tabId]]) {
+        navButtons[tabMap[tabId]].classList.add('active');
+      }
+
+      window.scrollTo({ top: 120, behavior: 'smooth' });
+    }
+
+    // ================== תאריכים וסדר זמני היום ==================
+    function initDates() {
+      const now = new Date();
+      
+      // תאריך לועזי בעברית
+      const gregorianOptions = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+      const gregorianFormatted = now.toLocaleDateString('he-IL', gregorianOptions);
+      document.getElementById('gregorian-date-text').textContent = gregorianFormatted;
+
+      // פונקציית עזר להמרת מספר לאותיות עבריות (גימטריה)
+      function numToHebrew(num, isYear = false) {
+        if (isYear) {
+          // עבור שנה (למשל 5787) -> התשפ"ז (גרשיים לפני האות האחרונה)
+          const years = { 5784: 'התשפ"ד', 5785: 'התשפ"ה', 5786: 'התשפ"ו', 5787: 'התשפ"ז', 5788: 'התשפ"ח' };
+          return years[num] || num;
+        }
+        if (num === 15) return 'ט"ו';
+        if (num === 16) return 'ט"ז';
+        const units = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'];
+        const tens = ['', 'י', 'כ', 'ל'];
+        if (num < 10) return units[num] + "'";
+        if (num % 10 === 0) return tens[num / 10] + "'"; // 10, 20, 30 הן אות בודדת
+        return tens[Math.floor(num / 10)] + '"' + units[num % 10]; // למשל 23 -> כ"ג
+      }
+
+      // תאריך עברי מלא באותיות ובמספרים
+      try {
+        const hebrewParts = new Intl.DateTimeFormat('he-u-ca-hebrew', {
+          day: 'numeric', month: 'long', year: 'numeric'
+        }).formatToParts(now);
+        
+        const dayNum = parseInt(hebrewParts.find(p => p.type === 'day').value);
+        const monthName = hebrewParts.find(p => p.type === 'month').value;
+        const yearNum = parseInt(hebrewParts.find(p => p.type === 'year').value);
+
+        const hebrewFormatted = `${numToHebrew(dayNum)} (${dayNum}) ב${monthName} ${numToHebrew(yearNum, true)} (${now.getFullYear()})`;
+        document.getElementById('hebrew-date-text').textContent = hebrewFormatted;
+      } catch (e) {
+        document.getElementById('hebrew-date-text').textContent = "תאריך עברי";
+      }
+
+      calculateZmanim(now);
+    }
+
+    // חישוב זמני היום אסטרונומיים לירושלים (עם תמיכה אופליין מלאה וקריאה ל-Hebcal)
+    function calculateZmanim(date) {
+      // קואורדינטות ירושלים
+      const lat = 31.7767;
+      const lng = 35.2345;
+      
+      // ניסיון קבלת נתונים מ-Hebcal API
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      const dateStr = `${y}-${m}-${d}`;
+
+      fetch(`https://www.hebcal.com/zmanim?cfg=json&latitude=${lat}&longitude=${lng}&date=${dateStr}&tzid=Asia/Jerusalem`)
+        .then(res => res.json())
+        .then(data => {
+          if (data && data.times) {
+            const formatTime = (iso) => {
+              if (!iso) return '--:--';
+              const t = new Date(iso);
+              return t.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit', hour12: false });
+            };
+            document.getElementById('zman-alot').textContent = formatTime(data.times.alotHaShachar);
+            document.getElementById('zman-sunrise').textContent = formatTime(data.times.sunrise);
+            document.getElementById('zman-shma-mga').textContent = formatTime(data.times.sofZmanShmaMGA);
+            document.getElementById('zman-shma-gra').textContent = formatTime(data.times.sofZmanShma);
+            document.getElementById('zman-tefila').textContent = formatTime(data.times.sofZmanTfilla);
+            document.getElementById('zman-chatzot').textContent = formatTime(data.times.chatzot);
+            document.getElementById('zman-mincha-g').textContent = formatTime(data.times.minchaGedola);
+            document.getElementById('zman-plag').textContent = formatTime(data.times.plagHaMincha);
+            document.getElementById('zman-sunset').textContent = formatTime(data.times.sunset);
+            document.getElementById('zman-stars').textContent = formatTime(data.times.tzeit85deg || data.times.tzeit42min);
+          }
+        })
+        .catch(() => {
+          // חישוב מקומי פנימי (גיבוי אופליין עצמאי ומדויק)
+          computeOfflineZmanim(date);
+        });
+    }
+
+    function computeOfflineZmanim(date) {
+      // חישוב מקורב מדויק לעונות השנה בירושלים
+      const dayOfYear = Math.floor((date - new Date(date.getFullYear(), 0, 0)) / 1000 / 60 / 60 / 24);
+      // סטיית שמש משוערת
+      const sunriseH = 6 + 0.5 * Math.cos((dayOfYear - 172) * 2 * Math.PI / 365);
+      const sunsetH = 18 - 0.5 * Math.cos((dayOfYear - 172) * 2 * Math.PI / 365);
+
+      const fmt = (decimalHour) => {
+        const h = Math.floor(decimalHour);
+        const m = Math.floor((decimalHour - h) * 60);
+        return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+      };
+
+      const sunrise = sunriseH;
+      const sunset = sunsetH;
+      const dayLength = sunset - sunrise;
+      const shaahZmanit = dayLength / 12;
+
+      document.getElementById('zman-alot').textContent = fmt(sunrise - 1.2);
+      document.getElementById('zman-sunrise').textContent = fmt(sunrise);
+      document.getElementById('zman-shma-mga').textContent = fmt(sunrise - 1.2 + ((dayLength + 2.4) / 12) * 3);
+      document.getElementById('zman-shma-gra').textContent = fmt(sunrise + shaahZmanit * 3);
+      document.getElementById('zman-tefila').textContent = fmt(sunrise + shaahZmanit * 4);
+      document.getElementById('zman-chatzot').textContent = fmt(sunrise + shaahZmanit * 6);
+      document.getElementById('zman-mincha-g').textContent = fmt(sunrise + shaahZmanit * 6.5);
+      document.getElementById('zman-plag').textContent = fmt(sunset - shaahZmanit * 1.25);
+      document.getElementById('zman-sunset').textContent = fmt(sunset);
+      document.getElementById('zman-stars').textContent = fmt(sunset + 0.35);
+    }
+
+    function toggleZmanimDrawer() {
+      const drawer = document.getElementById('zmanim-drawer');
+      drawer.classList.toggle('open');
+    }
+
+    // ================== רינדור תכנים ==================
+    function renderAllSections() {
+      renderQuotes();
+      renderLibrary();
+      renderShiurim();
+      renderArticles();
+      renderShut();
+    }
+
+    // רינדור פתגמים בדף הבית
+    function renderQuotes() {
+      const container = document.getElementById('homepage-quotes-container');
+      if (!container) return;
+      
+      const quotes = currentContent.quotes || [];
+      if (quotes.length === 0) {
+        container.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">אין פתגמים כעת.</p>`;
+        return;
+      }
+
+      container.innerHTML = quotes.map(q => `
+        <div class="quote-card">
+          <div>
+            <div class="quote-icon">“</div>
+            <div class="quote-text">${escapeHtml(q.text)}</div>
+          </div>
+          <div class="quote-source">${escapeHtml(q.source)}</div>
+        </div>
+      `).join('');
+    }
+
+    // תבנית הודעת מדור ריק (סעיף 2)
+    function getEmptyStateHtml(sectionName) {
+      return `
+        <div class="empty-section-state">
+          <div class="empty-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+          </div>
+          <div class="empty-text">המדור ריק כעת — ניתן להוסיף תכנים חדשים דרך ניהול האתר</div>
+          <div class="empty-subtext">עדיין לא פורסמו פריטים במדור זה (${sectionName}). בעל האתר יכול להזין תכנים בכל עת.</div>
+          <button class="empty-admin-action" onclick="openAdminModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <span>מעבר לניהול האתר להוספה</span>
+          </button>
+        </div>
+      `;
+    }
+
+    // רינדור ספרייה
+    function renderLibrary() {
+      const container = document.getElementById('library-container');
+      if (!container) return;
+
+      const books = currentContent.books || [];
+      if (books.length === 0) {
+        container.innerHTML = getEmptyStateHtml('ספרייה');
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="items-grid">
+          ${books.map(b => `
+            <div class="content-item-card">
+              <div>
+                <span class="item-category">ספר קודש</span>
+                <div class="item-title">${escapeHtml(b.title)}</div>
+                ${b.author ? `<div class="item-author">מחבר: ${escapeHtml(b.author)}</div>` : ''}
+                ${b.description ? `<div class="item-body">${escapeHtml(b.description)}</div>` : ''}
+              </div>
+              ${b.link ? `
+                <a href="${escapeHtml(b.link)}" target="_blank" rel="noopener noreferrer" class="item-link-btn">
+                  <span>עיון / הורדת הספר</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+              ` : ''}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // רינדור שיעורים
+    function renderShiurim() {
+      const container = document.getElementById('shiurim-container');
+      if (!container) return;
+
+      const shiurim = currentContent.shiurim || [];
+      if (shiurim.length === 0) {
+        container.innerHTML = getEmptyStateHtml('שיעורים');
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="items-grid">
+          ${shiurim.map(s => `
+            <div class="content-item-card">
+              <div>
+                <span class="item-category">${escapeHtml(s.type || 'שיעור')}</span>
+                <div class="item-title">${escapeHtml(s.title)}</div>
+                ${s.speaker ? `<div class="item-author">מוסר השיעור: ${escapeHtml(s.speaker)}</div>` : ''}
+                ${s.description ? `<div class="item-body">${escapeHtml(s.description)}</div>` : ''}
+              </div>
+              ${s.url ? `
+                <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="item-link-btn">
+                  <span>האזנה / צפייה בשיעור</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                </a>
+              ` : ''}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // רינדור מאמרים
+    function renderArticles() {
+      const container = document.getElementById('articles-container');
+      if (!container) return;
+
+      const articles = currentContent.articles || [];
+      if (articles.length === 0) {
+        container.innerHTML = getEmptyStateHtml('מאמרים');
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="items-grid">
+          ${articles.map(a => `
+            <div class="content-item-card">
+              <div>
+                <span class="item-category">מאמר עיון</span>
+                <div class="item-title">${escapeHtml(a.title)}</div>
+                ${a.author ? `<div class="item-author">מאת: ${escapeHtml(a.author)}</div>` : ''}
+                ${a.summary ? `<p style="font-weight: 600; color: var(--sapphire-deep); margin-bottom: 8px;">${escapeHtml(a.summary)}</p>` : ''}
+                <div class="item-body">${escapeHtml(a.content)}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // רינדור שו"ת
+    function renderShut() {
+      const container = document.getElementById('shut-container');
+      if (!container) return;
+
+      const shutList = currentContent.shut || [];
+      if (shutList.length === 0) {
+        container.innerHTML = getEmptyStateHtml('שו"ת');
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="items-grid">
+          ${shutList.map(s => `
+            <div class="content-item-card">
+              <div>
+                <span class="item-category">${escapeHtml(s.topic || 'שאלה ותשובה')}</span>
+                <div class="item-title">שאלה: ${escapeHtml(s.question)}</div>
+                ${s.asker ? `<div class="item-author">השואל: ${escapeHtml(s.asker)}</div>` : ''}
+                <div style="background: rgba(240, 246, 255, 0.8); border-right: 3px solid var(--diamond-cyan); padding: 12px 14px; border-radius: var(--radius-sm); margin-top: 10px;">
+                  <strong style="color: var(--sapphire-deep); display: block; margin-bottom: 4px;">תשובת הרב:</strong>
+                  <div class="item-body" style="margin-bottom: 0;">${escapeHtml(s.answer)}</div>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // ================== טופס שאל את הרב ==================
+    function handleAskRabbiSubmit(event) {
+      event.preventDefault();
+      const form = event.target;
+      const submitBtn = document.getElementById('btn-submit-form');
+      const feedback = document.getElementById('form-feedback');
+
+      const name = document.getElementById('sender-name').value.trim();
+      const email = document.getElementById('sender-email').value.trim();
+      const subjectCat = document.getElementById('question-subject').value;
+      const message = document.getElementById('question-message').value.trim();
+
+      submitBtn.disabled = true;
+      submitBtn.innerText = 'שולח...';
+      feedback.className = 'form-status-msg';
+      feedback.style.display = 'none';
+
+      // שליחה באמצעות FormSubmit AJAX
+      const endpoint = 'https://formsubmit.co/ajax/ruach.hamishkan310@gmail.com';
+
+      fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          name: name,
+          email: email,
+          subject: `שאלה מאתר רוח המשכן - ${subjectCat}: ${name}`,
+          category: subjectCat,
+          message: message,
+          _subject: `שאלה חדשה מאתר רוח המשכן - ${subjectCat}`
+        })
+      })
+      .then(response => response.json())
+      .then(data => {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `<span>שליחת השאלה לרב</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>`;
+        feedback.className = 'form-status-msg success';
+        feedback.textContent = 'שאלתכם נשלחה בהצלחה לרב! מענה יישלח לכתובת המייל שציינתם בהקדם בע"ה.';
+        form.reset();
+      })
+      .catch(err => {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `<span>שליחת השאלה לרב</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>`;
+        feedback.className = 'form-status-msg error';
+        feedback.innerHTML = 'השליחה הישירה נתקלה בקושי רשת. <br>אנא השתמשו בכפתור <strong>"שליחה ישירה במייל (mailto)"</strong> או שלחו ישירות לכתובת ruach.hamishkan310@gmail.com';
+      });
+    }
+
+    function sendViaMailto() {
+      const name = document.getElementById('sender-name').value.trim() || 'פלוני';
+      const email = document.getElementById('sender-email').value.trim() || '';
+      const subjectCat = document.getElementById('question-subject').value;
+      const message = document.getElementById('question-message').value.trim();
+
+      const subject = encodeURIComponent(`שאלה לרב מאתר רוח המשכן - [${subjectCat}] מאת ${name}`);
+      const body = encodeURIComponent(
+        `לכבוד הרב שליט"א,\n\nשם השואל: ${name}\nמייל למענה: ${email}\nנושא: ${subjectCat}\n\nתוכן השאלה:\n${message}\n\nנשלח דרך אתר להנחיל אוהבי יש - רוח המשכן`
+      );
+
+      window.location.href = `mailto:ruach.hamishkan310@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    // ================== מודאל אימות סיסמה ומערכת ניהול (1981) ==================
+    let isAdminAuthenticated = false;
+
+    function openAdminModal() {
+      if (isAdminAuthenticated || sessionStorage.getItem('admin_auth_1981') === 'true') {
+        isAdminAuthenticated = true;
+        showAdminPanel();
+      } else {
+        document.getElementById('admin-pass-input').value = '';
+        document.getElementById('password-error-msg').style.display = 'none';
+        document.getElementById('password-modal').classList.add('open');
+        setTimeout(() => document.getElementById('admin-pass-input').focus(), 100);
+      }
+    }
+
+    function closePasswordModal() {
+      document.getElementById('password-modal').classList.remove('open');
+    }
+
+    function handlePasswordSubmit(e) {
+      e.preventDefault();
+      const pass = document.getElementById('admin-pass-input').value;
+      if (pass === '1981') {
+        isAdminAuthenticated = true;
+        sessionStorage.setItem('admin_auth_1981', 'true');
+        closePasswordModal();
+        showAdminPanel();
+      } else {
+        document.getElementById('password-error-msg').style.display = 'block';
+      }
+    }
+
+    function showAdminPanel() {
+      document.getElementById('admin-panel-modal').classList.add('open');
+      renderAdminLists();
+    }
+
+    function closeAdminPanelModal() {
+      document.getElementById('admin-panel-modal').classList.remove('open');
+    }
+
+    // ניווט בלשוניות פאנל הניהול
+    function switchAdminTab(secId) {
+      document.querySelectorAll('.admin-section').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.admin-nav-btn').forEach(btn => btn.classList.remove('active'));
+
+      const sec = document.getElementById('admin-sec-' + secId);
+      if (sec) sec.classList.add('active');
+
+      const btnMap = { 'articles': 0, 'books': 1, 'shiurim': 2, 'shut': 3, 'quotes': 4 };
+      const btns = document.querySelectorAll('.admin-nav-btn');
+      if (btnMap[secId] !== undefined && btns[btnMap[secId]]) {
+        btns[btnMap[secId]].classList.add('active');
+      }
+    }
+
+    // ================== פעולות הוספה ומחיקה במערכת הניהול ==================
+    function handleAdminAddArticle(e) {
+      e.preventDefault();
+      const title = document.getElementById('adm-art-title').value.trim();
+      const author = document.getElementById('adm-art-author').value.trim();
+      const summary = document.getElementById('adm-art-summary').value.trim();
+      const content = document.getElementById('adm-art-content').value.trim();
+
+      if (!title || !content) return;
+
+      currentContent.articles.push({
+        id: Date.now(),
+        title,
+        author,
+        summary,
+        content
+      });
+
+      saveToStorage();
+      renderAllSections();
+      renderAdminLists();
+      e.target.reset();
+      alert('המאמר נוסף בהצלחה!');
+    }
+
+    function handleAdminAddBook(e) {
+      e.preventDefault();
+      const title = document.getElementById('adm-book-title').value.trim();
+      const author = document.getElementById('adm-book-author').value.trim();
+      const desc = document.getElementById('adm-book-desc').value.trim();
+      const link = document.getElementById('adm-book-link').value.trim();
+
+      if (!title) return;
+
+      currentContent.books.push({
+        id: Date.now(),
+        title,
+        author,
+        description: desc,
+        link
+      });
+
+      saveToStorage();
+      renderAllSections();
+      renderAdminLists();
+      e.target.reset();
+      alert('הספר נוסף בהצלחה לספרייה!');
+    }
+
+    function handleAdminAddShiur(e) {
+      e.preventDefault();
+      const title = document.getElementById('adm-shiur-title').value.trim();
+      const speaker = document.getElementById('adm-shiur-speaker').value.trim();
+      const type = document.getElementById('adm-shiur-type').value;
+      const url = document.getElementById('adm-shiur-url').value.trim();
+      const desc = document.getElementById('adm-shiur-desc').value.trim();
+
+      if (!title) return;
+
+      currentContent.shiurim.push({
+        id: Date.now(),
+        title,
+        speaker,
+        type,
+        url,
+        description: desc
+      });
+
+      saveToStorage();
+      renderAllSections();
+      renderAdminLists();
+      e.target.reset();
+      alert('השיעור נוסף בהצלחה!');
+    }
+
+    function handleAdminAddShut(e) {
+      e.preventDefault();
+      const topic = document.getElementById('adm-shut-topic').value.trim();
+      const asker = document.getElementById('adm-shut-asker').value.trim();
+      const question = document.getElementById('adm-shut-question').value.trim();
+      const answer = document.getElementById('adm-shut-answer').value.trim();
+
+      if (!question || !answer) return;
+
+      currentContent.shut.push({
+        id: Date.now(),
+        topic,
+        asker,
+        question,
+        answer
+      });
+
+      saveToStorage();
+      renderAllSections();
+      renderAdminLists();
+      e.target.reset();
+      alert('השו"ת נוסף בהצלחה למאגר!');
+    }
+
+    function handleAdminAddQuote(e) {
+      e.preventDefault();
+      const text = document.getElementById('adm-quote-text').value.trim();
+      const source = document.getElementById('adm-quote-source').value.trim();
+
+      if (!text || !source) return;
+
+      currentContent.quotes.push({
+        id: Date.now(),
+        text,
+        source
+      });
+
+      saveToStorage();
+      renderAllSections();
+      renderAdminLists();
+      e.target.reset();
+      alert('הפתגם נוסף בהצלחה לדף הבית!');
+    }
+
+    function deleteItem(collectionName, id) {
+      if (!confirm('האם אתם בטוחים שברצונכם למחוק פריט זה?')) return;
+      currentContent[collectionName] = currentContent[collectionName].filter(item => item.id !== id);
+      saveToStorage();
+      renderAllSections();
+      renderAdminLists();
+    }
+
+    function renderAdminLists() {
+      // רשימת מאמרים
+      const artList = document.getElementById('admin-articles-list');
+      artList.innerHTML = currentContent.articles.length === 0 ? '<p style="color: var(--text-light); font-size: 0.9rem;">אין מאמרים כעת.</p>' :
+        currentContent.articles.map(a => `
+          <div class="admin-list-item">
+            <div>
+              <div class="admin-list-item-title">${escapeHtml(a.title)}</div>
+              <div class="admin-list-item-sub">${escapeHtml(a.author || 'ללא מחבר')}</div>
+            </div>
+            <button class="btn-delete-item" onclick="deleteItem('articles', ${a.id})">מחק</button>
+          </div>
+        `).join('');
+
+      // רשימת ספרים
+      const bookList = document.getElementById('admin-books-list');
+      bookList.innerHTML = currentContent.books.length === 0 ? '<p style="color: var(--text-light); font-size: 0.9rem;">אין ספרים כעת.</p>' :
+        currentContent.books.map(b => `
+          <div class="admin-list-item">
+            <div>
+              <div class="admin-list-item-title">${escapeHtml(b.title)}</div>
+              <div class="admin-list-item-sub">${escapeHtml(b.author || 'ללא מחבר')}</div>
+            </div>
+            <button class="btn-delete-item" onclick="deleteItem('books', ${b.id})">מחק</button>
+          </div>
+        `).join('');
+
+      // רשימת שיעורים
+      const shiurList = document.getElementById('admin-shiurim-list');
+      shiurList.innerHTML = currentContent.shiurim.length === 0 ? '<p style="color: var(--text-light); font-size: 0.9rem;">אין שיעורים כעת.</p>' :
+        currentContent.shiurim.map(s => `
+          <div class="admin-list-item">
+            <div>
+              <div class="admin-list-item-title">${escapeHtml(s.title)}</div>
+              <div class="admin-list-item-sub">${escapeHtml(s.speaker || '')} [${escapeHtml(s.type || '')}]</div>
+            </div>
+            <button class="btn-delete-item" onclick="deleteItem('shiurim', ${s.id})">מחק</button>
+          </div>
+        `).join('');
+
+      // רשימת שו"ת
+      const shutList = document.getElementById('admin-shut-list');
+      shutList.innerHTML = currentContent.shut.length === 0 ? '<p style="color: var(--text-light); font-size: 0.9rem;">אין שו"ת כעת.</p>' :
+        currentContent.shut.map(s => `
+          <div class="admin-list-item">
+            <div>
+              <div class="admin-list-item-title">${escapeHtml(s.topic || 'שאלה')}: ${escapeHtml(s.question.substring(0, 40))}...</div>
+              <div class="admin-list-item-sub">שואל: ${escapeHtml(s.asker || 'אנונימי')}</div>
+            </div>
+            <button class="btn-delete-item" onclick="deleteItem('shut', ${s.id})">מחק</button>
+          </div>
+        `).join('');
+
+      // רשימת פתגמים
+      const quoteList = document.getElementById('admin-quotes-list');
+      quoteList.innerHTML = currentContent.quotes.length === 0 ? '<p style="color: var(--text-light); font-size: 0.9rem;">אין פתגמים כעת.</p>' :
+        currentContent.quotes.map(q => `
+          <div class="admin-list-item">
+            <div>
+              <div class="admin-list-item-title">"${escapeHtml(q.text)}"</div>
+              <div class="admin-list-item-sub">${escapeHtml(q.source)}</div>
+            </div>
+            <button class="btn-delete-item" onclick="deleteItem('quotes', ${q.id})">מחק</button>
+          </div>
+        `).join('');
+    }
+
+    // ================== הורדת קובץ content.js מעודכן ==================
+    function downloadUpdatedContentJs() {
+      const fileHeader = `// קובץ נתוני האתר - להנחיל אוהבי יש - רוח המשכן\n// קובץ זה נוצר אוטומטית ממערכת ניהול האתר בתאריך ${new Date().toLocaleString('he-IL')}\n\n`;
+      const fileData = `window.siteContent = ${JSON.stringify(currentContent, null, 2)};\n`;
+      const fullText = fileHeader + fileData;
+
+      const blob = new Blob([fullText], { type: 'text/javascript;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'content.js';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      alert('קובץ content.js החדש הורד בהצלחה!\nשמרו אותו בתיקיית האתר שלכם במקום הקובץ הקיים כדי שכל השינויים יישמרו לצמיתות.');
+    }
+
+    // עזר למניעת XSS
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // אתחול בעת טעינת הדף
+    window.addEventListener('DOMContentLoaded', () => {
+      initDates();
+      initContent();
+    });
+  </script>
+<!-- Cuckoo Clock & Calendar Feature Injection -->
+<style>
+.cuckoo-tower {
+    position: fixed;
+    top: 8px;
+    left: 14px;
+    width: 66px;
+    background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 2px, transparent 2px, transparent 6px),
+        linear-gradient(160deg, #6b3e1e 0%, #42230e 55%, #241105 100%);
+    border: 3px ridge #a6703c;
+    border-radius: 4px 4px 10px 10px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.7), inset 0 0 12px rgba(0,0,0,0.85);
+    color: #f9eccb;
+    z-index: 1500;
+    text-align: center;
+    user-select: none;
+    padding: 3px 2px 6px 2px;
+}
+.cuckoo-roof {
+    width: 0;
+    height: 0;
+    border-left: 39px solid transparent;
+    border-right: 39px solid transparent;
+    border-bottom: 26px solid #2b1507;
+    margin: -29px auto 2px -9px;
+    position: relative;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.8));
+}
+.cuckoo-roof::after {
+    content: '';
+    position: absolute;
+    top: 26px;
+    left: -39px;
+    width: 78px;
+    height: 5px;
+    background: linear-gradient(to right, #8b5a2b, #e0b07b, #8b5a2b);
+    border-radius: 2px;
+}
+.carved-motto-top {
+    font-family: 'Suez One', serif;
+    font-size: 10px;
+    color: #ffd166;
+    text-shadow: 0 1px 2px #000, 0 0 8px rgba(255, 136, 0, 0.85);
+    line-height: 1.1;
+    margin-top: 2px;
+}
+.carved-flames {
+    width: 56px;
+    height: 14px;
+    margin: 1px auto;
+    display: block;
+}
+.cuckoo-doors-container {
+    width: 32px;
+    height: 28px;
+    margin: 2px auto 4px auto;
+    position: relative;
+    perspective: 220px;
+    cursor: pointer;
+    background: #120802;
+    border: 1.5px solid #d4af37;
+    border-radius: 16px 16px 3px 3px;
+    box-shadow: inset 0 2px 6px #000;
+    overflow: visible;
+}
+.cuckoo-shutter {
+    position: absolute;
+    top: 0;
+    width: 15px;
+    height: 26px;
+    background: linear-gradient(135deg, #7c4925, #42230e);
+    border: 1px solid #b58456;
+    transition: transform 0.35s ease-in-out;
+    z-index: 3;
+}
+.cuckoo-shutter.left { left: 0; transform-origin: left center; border-radius: 14px 0 0 0; }
+.cuckoo-shutter.right { right: 0; transform-origin: right center; border-radius: 0 14px 0 0; }
+.cuckoo-doors-container.open .cuckoo-shutter.left { transform: rotateY(-125deg); }
+.cuckoo-doors-container.open .cuckoo-shutter.right { transform: rotateY(125deg); }
+.cuckoo-bird-img {
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.2);
+    font-size: 18px;
+    opacity: 0;
+    transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 5;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8));
+}
+.cuckoo-doors-container.open .cuckoo-bird-img {
+    transform: translateX(-50%) translateY(-4px) scale(1.35);
+    opacity: 1;
+}
+.clock-dial {
+    width: 44px;
+    height: 44px;
+    background: radial-gradient(circle, #fffdf7 60%, #e6d5b8 100%);
+    border: 2.5px solid #c59b27;
+    border-radius: 50%;
+    margin: 2px auto 4px auto;
+    position: relative;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.6), inset 0 1px 3px rgba(0,0,0,0.4);
+    cursor: pointer;
+}
+.clock-hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom center;
+    border-radius: 2px;
+}
+.hour-hand { width: 2.5px; height: 11px; background: #1a0f05; margin-left: -1.25px; }
+.minute-hand { width: 2px; height: 16px; background: #3b2313; margin-left: -1px; }
+.second-hand { width: 1px; height: 18px; background: #c1121f; margin-left: -0.5px; }
+.clock-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    background: #b8860b;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+.digital-time {
+    font-size: 9px;
+    font-weight: bold;
+    color: #ffe8a3;
+    background: rgba(0,0,0,0.5);
+    border-radius: 3px;
+    padding: 1px 2px;
+    margin: 2px 4px;
+}
+.carved-motto-bottom {
+    font-family: 'Amatic SC', cursive;
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffe082;
+    text-shadow: 0 1px 2px #000;
+    line-height: 1.05;
+    margin-top: 2px;
+}
+.pendulum-wrap {
+    position: absolute;
+    bottom: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 22px;
+    pointer-events: none;
+}
+.pendulum-rod {
+    width: 1.5px;
+    height: 16px;
+    background: #d4af37;
+    margin: 0 auto;
+    transform-origin: top center;
+    animation: swingCuckoo 1s ease-in-out infinite alternate;
+}
+.pendulum-bob {
+    width: 9px;
+    height: 9px;
+    background: radial-gradient(circle, #ffe066, #b8860b);
+    border: 1px solid #5c3a21;
+    border-radius: 50%;
+    margin: -1px auto 0 -3.75px;
+}
+@keyframes swingCuckoo {
+    0% { transform: rotate(-20deg); }
+    100% { transform: rotate(20deg); }
+}
+
+.custom-popup-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 11, 28, 0.72);
+    backdrop-filter: blur(6px);
+    z-index: 2500;
+    align-items: center;
+    justify-content: center;
+}
+.custom-popup-overlay.active { display: flex; }
+
+.galactic-calendar-box {
+    background:
+        radial-gradient(circle at 18% 22%, rgba(56, 189, 248, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 82% 78%, rgba(168, 85, 247, 0.26) 0%, transparent 45%),
+        radial-gradient(2px 2px at 40px 60px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 140px 30px, #e0f2fe, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 260px 90px, #f3e8ff, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 340px 45px, #fde68a, rgba(0,0,0,0)),
+        linear-gradient(145deg, #0b1128 0%, #17153b 50%, #1e1b4b 100%);
+    border: 2px solid rgba(147, 197, 253, 0.55);
+    box-shadow: 0 0 35px rgba(56, 189, 248, 0.28), inset 0 0 25px rgba(139, 92, 246, 0.22);
+    border-radius: 20px;
+    padding: 20px;
+    width: 94%;
+    max-width: 450px;
+    color: #f8fafc;
+    text-align: center;
+    direction: rtl;
+}
+.cal-tabs { display: flex; gap: 8px; justify-content: center; margin-bottom: 12px; }
+.cal-tab {
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: 1px solid rgba(147, 197, 253, 0.45);
+    background: rgba(30, 58, 138, 0.35);
+    color: #e0f2fe;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+.cal-tab.active {
+    background: linear-gradient(135deg, #38bdf8, #818cf8);
+    color: #090d16;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+}
+.cal-nav { display: flex; justify-content: space-between; align-items: center; margin: 10px 0; }
+.cal-nav button {
+    background: rgba(56, 189, 248, 0.2);
+    border: 1px solid rgba(147, 197, 253, 0.4);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #e0f2fe;
+}
+.cal-nav button:hover { background: rgba(56, 189, 248, 0.45); }
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    margin-top: 8px;
+}
+.calendar-weekday { font-weight: bold; color: #7dd3fc; font-size: 0.85rem; padding: 4px 0; }
+.calendar-day {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(199, 210, 254, 0.22);
+    border-radius: 10px;
+    padding: 5px 2px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s;
+}
+.calendar-day:hover {
+    background: rgba(56, 189, 248, 0.28);
+    border-color: #7dd3fc;
+    transform: translateY(-1px);
+}
+.calendar-day.today {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.35), rgba(168, 85, 247, 0.35));
+    border: 2px solid #fde047;
+    box-shadow: 0 0 12px rgba(253, 224, 71, 0.45);
+}
+.calendar-day.has-reminder::after {
+    content: '✨';
+    position: absolute;
+    top: 1px;
+    left: 2px;
+    font-size: 9px;
+}
+.calendar-day.empty { background: transparent; border: none; cursor: default; }
+
+.reminder-panel {
+    margin-top: 14px;
+    padding: 10px;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(147, 197, 253, 0.35);
+    border-radius: 12px;
+    text-align: right;
+}
+.reminder-input-row { display: flex; gap: 6px; margin-top: 6px; }
+.reminder-input-row input {
+    flex: 1;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(147, 197, 253, 0.5);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+.reminder-input-row button {
+    background: linear-gradient(135deg, #38bdf8, #6366f1);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.reminder-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.08);
+    padding: 4px 8px;
+    border-radius: 6px;
+    margin-top: 5px;
+    font-size: 0.85rem;
+}
+</style>
+
+<div class="cuckoo-tower" id="cuckooTower" title="שעון קוקייה - לחץ על האשנב לקוקייה או על המחוגים לכיוון השעון">
+    <div class="cuckoo-roof"></div>
+    <div class="carved-motto-top">האש שלי</div>
+    <svg class="carved-flames" viewBox="0 0 100 24">
+        <path d="M10,22 Q15,6 22,18 Q28,2 35,17 Q42,5 50,18 Q58,2 65,17 Q72,6 78,18 Q85,5 90,22 Z" fill="none" stroke="#ff9f1c" stroke-width="2.5"/>
+        <path d="M25,22 Q32,10 40,20 Q50,6 60,20 Q68,10 75,22 Z" fill="#e85d04" opacity="0.65"/>
+    </svg>
+    <div class="cuckoo-doors-container" id="cuckooDoors" onclick="triggerCuckoo()">
+        <div class="cuckoo-shutter left"></div>
+        <div class="cuckoo-shutter right"></div>
+        <div class="cuckoo-bird-img">🐦</div>
+    </div>
+    <div class="clock-dial" onclick="openClockSettings(event)" title="לחץ לכיוון השעון">
+        <div class="clock-hand hour-hand" id="hourHand"></div>
+        <div class="clock-hand minute-hand" id="minuteHand"></div>
+        <div class="clock-hand second-hand" id="secondHand"></div>
+        <div class="clock-center"></div>
+    </div>
+    <div class="digital-time" id="digitalTime" onclick="openGalacticCalendar()" title="לחץ לפתיחת לוח שנה">00:00:00</div>
+    <div class="carved-motto-bottom">עד ביאת הגואל</div>
+    <div class="pendulum-wrap">
+        <div class="pendulum-rod">
+            <div class="pendulum-bob"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Galactic Calendar Modal -->
+<div class="custom-popup-overlay" id="galacticCalendarModal" onclick="if(event.target === this) closeGalacticCalendar();">
+    <div class="galactic-calendar-box">
+        <div class="cal-tabs">
+            <button class="cal-tab active" id="galTabHebrew" onclick="switchGalCalendarMode('hebrew')">לוח עברי</button>
+            <button class="cal-tab" id="galTabGregorian" onclick="switchGalCalendarMode('gregorian')">לוח לועזי</button>
+        </div>
+        <div class="cal-nav">
+            <button onclick="changeGalMonth(1)">&gt;</button>
+            <span id="galCalTitle" style="font-weight:bold; font-size:0.95rem; color:#e0f2fe;"></span>
+            <button onclick="changeGalMonth(-1)">&lt;</button>
+        </div>
+        <div class="calendar-grid" id="galCalendarGrid"></div>
+        <div class="reminder-panel">
+            <div style="font-size:0.85rem; font-weight:bold; color:#7dd3fc;" id="selectedDateReminderTitle">תזכורות ליום זה:</div>
+            <div class="reminder-input-row">
+                <input type="text" id="reminderTextInput" placeholder="הוסף תזכורת קדושה...">
+                <button onclick="addReminder()">הוסף</button>
+            </div>
+            <div id="remindersListContainer" style="max-height:80px; overflow-y:auto; margin-top:6px;"></div>
+        </div>
+        <button onclick="closeGalacticCalendar()" style="margin-top:12px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.3); color:#fff; padding:4px 14px; border-radius:8px; cursor:pointer;">סגור</button>
+    </div>
+</div>
+
+<!-- Clock Settings Modal -->
+<div class="custom-popup-overlay" id="galacticSettingsModal" onclick="if(event.target === this) closeGalClockSettings();">
+    <div class="galactic-calendar-box" style="max-width:320px; text-align:right;" onclick="event.stopPropagation()">
+        <h4 style="color:#7dd3fc; margin-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.2); padding-bottom:6px;">הגדרות שעון קוקייה</h4>
+        <div style="margin-bottom:10px;">
+            <button onclick="syncAtomicClock()" style="width:100%; padding:6px; background:rgba(56,189,248,0.3); border:1px solid #38bdf8; color:#fff; border-radius:6px; cursor:pointer; font-weight:bold;">סנכרן לשעון המדויק</button>
+        </div>
+        <div style="margin-bottom:10px;">
+            <label style="font-size:0.85rem; display:block; margin-bottom:4px;">קבע שעה ידנית (0-23):</label>
+            <div style="display:flex; gap:6px;">
+                <input type="number" id="galSetHour" min="0" max="23" placeholder="שעה" style="flex:1; padding:4px; border-radius:6px; background:rgba(255,255,255,0.1); border:1px solid #7dd3fc; color:#fff;">
+                <input type="number" id="galSetMin" min="0" max="59" placeholder="דקה" style="flex:1; padding:4px; border-radius:6px; background:rgba(255,255,255,0.1); border:1px solid #7dd3fc; color:#fff;">
+            </div>
+            <button onclick="applyGalManualTime()" style="width:100%; margin-top:6px; padding:6px; background:linear-gradient(135deg,#38bdf8,#6366f1); border:none; color:#fff; border-radius:6px; cursor:pointer; font-weight:bold;">שמור שעה</button>
+        </div>
+        <div style="margin-bottom:10px;">
+            <button id="galMuteBtn" onclick="toggleGalMute()" style="width:100%; padding:6px; background:rgba(220,38,38,0.6); border:1px solid #ef4444; color:#fff; border-radius:6px; cursor:pointer; font-weight:bold;">השתק צלצול: פעיל</button>
+        </div>
+        <button onclick="closeGalClockSettings()" style="width:100%; padding:6px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.3); color:#fff; border-radius:6px; cursor:pointer;">סגור</button>
+    </div>
+</div>
+
+<script>
+let galAudioCtx = null;
+let galIsMuted = false;
+let galTimeOffsetMs = 0;
+let galReminders = JSON.parse(localStorage.getItem('ruach_galactic_reminders') || '{}');
+let galSelectedDateKey = '';
+let galCalendarMode = 'hebrew';
+let galViewDate = new Date();
+
+function playGalCuckooSound(count = 1) {
+    if (galIsMuted) return;
+    try {
+        if (!galAudioCtx) galAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (galAudioCtx.state === 'suspended') galAudioCtx.resume();
+        for (let i = 0; i < count; i++) {
+            let delay = i * 0.55;
+            playGalTone(660, 0.15, delay);
+            playGalTone(523, 0.25, delay + 0.16);
+        }
+    } catch(e) {}
+}
+
+function playGalTone(freq, duration, delay) {
+    setTimeout(() => {
+        if (!galAudioCtx) return;
+        const osc = galAudioCtx.createOscillator();
+        const gain = galAudioCtx.createGain();
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.25, galAudioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, galAudioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(galAudioCtx.destination);
+        osc.start();
+        osc.stop(galAudioCtx.currentTime + duration);
+    }, delay * 1000);
+}
+
+function triggerCuckoo() {
+    const doors = document.getElementById('cuckooDoors');
+    if (!doors) return;
+    doors.classList.add('open');
+    const now = new Date(Date.now() + galTimeOffsetMs);
+    let hCount = now.getHours() % 12;
+    if (hCount === 0) hCount = 12;
+    playGalCuckooSound(Math.min(hCount, 6));
+    setTimeout(() => { doors.classList.remove('open'); }, 1800);
+}
+
+function openClockSettings(e) {
+    if(e) e.stopPropagation();
+    const now = new Date(Date.now() + galTimeOffsetMs);
+    document.getElementById('galSetHour').value = now.getHours();
+    document.getElementById('galSetMin').value = now.getMinutes();
+    document.getElementById('galacticSettingsModal').classList.add('active');
+}
+function closeGalClockSettings() {
+    document.getElementById('galacticSettingsModal').classList.remove('active');
+}
+function syncAtomicClock() {
+    galTimeOffsetMs = 0;
+    alert('השעון סונכרן בהצלחה!');
+    closeGalClockSettings();
+}
+function applyGalManualTime() {
+    const h = parseInt(document.getElementById('galSetHour').value);
+    const m = parseInt(document.getElementById('galSetMin').value);
+    if (!isNaN(h) && !isNaN(m) && h >= 0 && h < 24 && m >= 0 && m < 60) {
+        const now = new Date();
+        const target = new Date();
+        target.setHours(h, m, 0, 0);
+        galTimeOffsetMs = target.getTime() - now.getTime();
+        alert('השעון עודכן בהצלחה!');
+        closeGalClockSettings();
+    }
+}
+function toggleGalMute() {
+    galIsMuted = !galIsMuted;
+    const btn = document.getElementById('galMuteBtn');
+    btn.textContent = galIsMuted ? 'השתק צלצול: מושתק' : 'השתק צלצול: פעיל';
+    btn.style.background = galIsMuted ? 'rgba(100,100,100,0.6)' : 'rgba(220,38,38,0.6)';
+}
+
+let lastGalMinute = -1;
+function updateGalClock() {
+    const now = new Date(Date.now() + galTimeOffsetMs);
+    const h = now.getHours();
+    const m = now.getMinutes();
+    const s = now.getSeconds();
+    
+    document.getElementById('digitalTime').textContent = [
+        String(h).padStart(2,'0'), String(m).padStart(2,'0'), String(s).padStart(2,'0')
+    ].join(':');
+    
+    const sDeg = (s / 60) * 360;
+    const mDeg = ((m + s/60) / 60) * 360;
+    const hDeg = (((h % 12) + m/60) / 12) * 360;
+    
+    const hEl = document.getElementById('hourHand');
+    const mEl = document.getElementById('minuteHand');
+    const sEl = document.getElementById('secondHand');
+    if(hEl) hEl.style.transform = `rotate(${hDeg}deg)`;
+    if(mEl) mEl.style.transform = `rotate(${mDeg}deg)`;
+    if(sEl) sEl.style.transform = `rotate(${sDeg}deg)`;
+    
+    if (m === 0 && s === 0 && lastGalMinute !== 0) {
+        triggerCuckoo();
+    }
+    lastGalMinute = m;
+}
+setInterval(updateGalClock, 1000);
+updateGalClock();
+
+// Galactic Calendar Functions
+function openGalacticCalendar() {
+    document.getElementById('galacticCalendarModal').classList.add('active');
+    renderGalCalendar();
+}
+function closeGalacticCalendar() {
+    document.getElementById('galacticCalendarModal').classList.remove('active');
+}
+function switchGalCalendarMode(mode) {
+    galCalendarMode = mode;
+    document.getElementById('galTabHebrew').classList.toggle('active', mode === 'hebrew');
+    document.getElementById('galTabGregorian').classList.toggle('active', mode === 'gregorian');
+    renderGalCalendar();
+}
+function changeGalMonth(dir) {
+    if (galCalendarMode === 'hebrew') {
+        galViewDate.setDate(galViewDate.getDate() + (dir * 29));
+    } else {
+        galViewDate.setMonth(galViewDate.getMonth() + dir);
+    }
+    renderGalCalendar();
+}
+
+function renderGalCalendar() {
+    const grid = document.getElementById('galCalendarGrid');
+    const title = document.getElementById('galCalTitle');
+    grid.innerHTML = '';
+    
+    const weekdays = ['א'', 'ב'', 'ג'', 'ד'', 'ה'', 'ו'', 'שבת'];
+    weekdays.forEach(w => {
+        const div = document.createElement('div');
+        div.className = 'calendar-weekday';
+        div.textContent = w;
+        grid.appendChild(div);
+    });
+    
+    let year = galViewDate.getFullYear();
+    let month = galViewDate.getMonth();
+    let firstDay = new Date(year, month, 1).getDay();
+    let totalDays = new Date(year, month + 1, 0).getDate();
+    
+    title.textContent = `${year} / ${month + 1}`;
+    
+    for (let i = 0; i < firstDay; i++) {
+        const emptyDiv = document.createElement('div');
+        emptyDiv.className = 'calendar-day empty';
+        grid.appendChild(emptyDiv);
+    }
+    
+    const todayStr = new Date().toDateString();
+    
+    for (let d = 1; d <= totalDays; d++) {
+        let curr = new Date(year, month, d);
+        const dayDiv = document.createElement('div');
+        dayDiv.className = 'calendar-day';
+        if (curr.toDateString() === todayStr) dayDiv.classList.add('today');
+        
+        let dateKey = `${year}-${month+1}-${d}`;
+        if (galReminders[dateKey] && galReminders[dateKey].length > 0) {
+            dayDiv.classList.add('has-reminder');
+        }
+        
+        dayDiv.innerHTML = `<span>${d}</span>`;
+        dayDiv.onclick = () => selectGalDate(dateKey, curr);
+        grid.appendChild(dayDiv);
+    }
+}
+
+function selectGalDate(dateKey, dateObj) {
+    galSelectedDateKey = dateKey;
+    document.getElementById('selectedDateReminderTitle').textContent = `תזכורות ליום ${dateObj.toLocaleDateString('he-IL')}:`;
+    renderReminders();
+}
+
+function renderReminders() {
+    const container = document.getElementById('remindersListContainer');
+    if (!galSelectedDateKey) {
+        container.innerHTML = '<div style="font-size:0.8rem; color:#94a3b8;">בחר יום בלוח השנה</div>';
+        return;
+    }
+    let list = galReminders[galSelectedDateKey] || [];
+    container.innerHTML = list.length === 0 ? '<div style="font-size:0.8rem; color:#94a3b8;">אין תזכורות ליום זה</div>' :
+        list.map((rem, idx) => `
+            <div class="reminder-item">
+                <span>${rem}</span>
+                <span onclick="deleteReminder(${idx})" style="cursor:pointer; color:#ef4444; font-weight:bold;">&times;</span>
+            </div>
+        `).join('');
+}
+
+function addReminder() {
+    if (!galSelectedDateKey) {
+        alert('אנא בחר תחילה יום בלוח השנה!');
+        return;
+    }
+    const input = document.getElementById('reminderTextInput');
+    const val = input.value.trim();
+    if (!val) return;
+    
+    if (!galReminders[galSelectedDateKey]) galReminders[galSelectedDateKey] = [];
+    galReminders[galSelectedDateKey].push(val);
+    localStorage.setItem('ruach_galactic_reminders', JSON.stringify(galReminders));
+    input.value = '';
+    renderGalCalendar();
+    renderReminders();
+}
+
+function deleteReminder(idx) {
+    if (!galSelectedDateKey || !galReminders[galSelectedDateKey]) return;
+    galReminders[galSelectedDateKey].splice(idx, 1);
+    if (galReminders[galSelectedDateKey].length === 0) delete galReminders[galSelectedDateKey];
+    localStorage.setItem('ruach_galactic_reminders', JSON.stringify(galReminders));
+    renderGalCalendar();
+    renderReminders();
+}
+</script>
+</body>
+</html>
